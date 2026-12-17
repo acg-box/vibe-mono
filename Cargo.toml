@@ -1,5 +1,5 @@
 [workspace]
-members  = ["apps/*"]
+members  = ["apps/name_placeholder"]
 resolver = "3"
 
 [workspace.package]
@@ -14,12 +14,23 @@ version     = "0.1.0"
 [profile.release]
 lto = "thin"
 
+[workspace.lints.rust]
+missing_docs              = "warn"
+unused_crate_dependencies = "warn"
+
+[workspace.lints.clippy]
+all              = { level = "warn", priority = -1 }
+too_many_lines   = "warn"
+unwrap_used      = "warn"
+use_self         = "warn"
+wildcard_imports = "warn"
+
 [workspace.dependencies]
 # crates.io
-clap               = { version = "4.6", features = ["derive"] }
-color-eyre         = { version = "0.6" }
-directories        = { version = "6.0" }
-tracing            = { version = "0.1" }
-tracing-appender   = { version = "0.2" }
-tracing-subscriber = { version = "0.3", features = ["env-filter"] }
-vergen-gitcl       = { version = "10.0", features = ["cargo", "vcs_info"] }
+clap               = { version = "~4.6", features = ["derive"] }
+color-eyre         = { version = "~0.6" }
+directories        = { version = "~6.0" }
+tracing            = { version = "~0.1" }
+tracing-appender   = { version = "~0.2" }
+tracing-subscriber = { version = "~0.3", features = ["env-filter"] }
+vergen-gitcl       = { version = "~10.1", features = ["cargo", "vcs_info"] }

@@ -4,6 +4,8 @@ title: Repository Quickstart
 description: Routes contributors through repository ownership, prerequisites, common commands, and deeper OpenWiki pages.
 tags: [quickstart, repository, validation, routing]
 sources:
+  - id: openwiki-source-221fbcadfaee50736b8d2109
+    resource: repo://.github/workflows/dependencies.yml
   - id: openwiki-source-4d1d392666be6dfdd7a91a2e
     resource: repo://.github/workflows/release.yml
   - id: openwiki-source-7437def7410a3f1ed2549b16
@@ -18,14 +20,12 @@ sources:
     resource: repo://package-lock.json
   - id: openwiki-source-5b54a58d1b51cd490b0e7162
     resource: repo://package.json
-  - id: openwiki-source-23775c3de52f3ab95a13cb8b
-    resource: repo://README.md
   - id: openwiki-source-b7793decf9d7c9ba48e57e0f
     resource: repo://rust-toolchain.toml
-generated: { by: "codex", at: "2026-08-27T11:51:28.056Z" }
+generated: { by: "codex", at: "2026-12-17T15:59:34.348Z" }
 verified:
-  - by: openwiki/0.4.3
-    at: 2026-08-27T11:51:28.056Z
+  - by: openwiki/0.10.0
+    at: 2026-12-17T15:59:34.348Z
 ---
 
 # Repository Quickstart
@@ -34,7 +34,7 @@ verified:
 
 This is a Rust 2024, workspace-first monorepo **template**, not an adopted product. Its runnable Rust example is still named `name_placeholder`, its private npm tool package is still named `name-placeholder-workspace`, public metadata still says `description_placeholder`, and the README contains unfinished product, dependency, configuration, and platform sections. Treat those values as replacement markers, not product facts.
 
-The root workspace currently includes every Cargo package under `apps/*`. The only package is the placeholder CLI in `apps/name_placeholder/`; `packages/` is reserved for reusable libraries but contains no package yet. `scripts/` owns Node.js-executed TypeScript maintenance programs and currently contains the tracked template-marker inventory helper and its integration test. The source of truth is the implementation and configuration, with this OpenWiki as its retrieval and maintenance layer.
+The root Cargo manifest lists `apps/name_placeholder` explicitly. Add new Rust apps to `workspace.members` and inherit the workspace lints in each member. Other apps can use their own build systems. `packages/` is reserved for shared libraries. `scripts/` contains the tracked template-marker inventory and its integration test.
 
 Sources: `README.md`, `Cargo.toml`, `rust-toolchain.toml`, `package.json`, `tsconfig.json`, `apps/name_placeholder/Cargo.toml`, `apps/name_placeholder/README.md`, `scripts/list-template-markers.ts`.
 
@@ -46,9 +46,8 @@ Prerequisites for the common local path:
 - Separately managed nightly rustfmt for the explicit `rustup run nightly` format task.
 - Node.js `26.8.1` and npm `11.19.0` through mise; `npm ci --ignore-scripts` installs the repository-local TypeScript compiler, Node type definitions, Oxfmt, Oxlint, and `oxlint-tsgolint` graph from `package-lock.json`.
 - `cargo-make` to invoke repository-native tasks.
-- Taplo, `cargo-vstyle`, and `cargo-nextest` for the complete gate.
-
-The release jobs use the pinned Rust toolchain setup action with caching and do not request extra components.
+- `cargo-vstyle` and `cargo-nextest` for source checks. Use Taplo for TOML formatting.
+- `cargo-deny` and `cargo-machete` for dependency checks.
 
 Build and run the template CLI:
 
@@ -71,7 +70,9 @@ Run the repository-defined source-validation aggregate:
 cargo make check
 ```
 
-`typecheck` runs the repository-local TypeScript compiler without emitting files. `lint` runs Clippy for Rust compilation/static analysis, repository-local type-aware Oxlint, and vstyle; `test` runs Rust and TypeScript tests. `check` combines these three validation groups. Run `cargo make fmt` separately to correct Rust, TypeScript, and TOML formatting; `fmt` is intentionally not a `check` dependency. `Makefile.toml` declares the composite dependencies but does not itself document their runtime ordering; use the explicit diagnostic sequence in [Operations](operations.md) when order matters. OpenWiki is reviewed with the focused drift checks in [Knowledge Maintenance](knowledge-maintenance.md#openwiki-drift-check).
+`cargo make check` runs TypeScript type checking, Clippy, Oxlint, vstyle, nextest and Node tests. Use `cargo make fmt` separately to correct formatting.
+
+After a dependency change, run `cargo make check-deps`. This checks unused Rust dependencies, the Cargo policy in `deny.toml` and npm advisories. It needs network access. The same check runs each Monday and before release publication. See [Operations](operations.md#release-pipeline) for the tag checks and the crates.io opt-in.
 
 ## Wiki Map
 
@@ -84,8 +85,8 @@ cargo make check
 
 - `apps/` owns runnable products; `packages/` owns reusable packages shared by products. A Rust package under `packages/` is **not** a workspace member until root `Cargo.toml` deliberately includes it.
 - `scripts/` owns repository-maintenance TypeScript programs. Root `package.json` and `package-lock.json` own the pinned Node/npm contract plus the local TypeScript, Node type-definition, Oxfmt, Oxlint, and `oxlint-tsgolint` implementations. `tsconfig.json`, `.oxfmtrc.json`, and `.oxlintrc.json` own compiler, formatter, schema, and type-aware lint policy.
-- Root `Cargo.toml` owns workspace membership, common package metadata, profiles, and dependency versions. Each app manifest owns package-specific metadata and dependency selection.
-- `Makefile.toml` owns local validation tasks. `.github/workflows/release.yml` owns tag-based release and publishing orchestration; `.github/actions/` owns reusable repository actions. No tracked workflow validates pull requests, merge queues, or branch pushes.
+- Root `Cargo.toml` owns membership, shared metadata, profiles, lints and dependency versions. Each app selects its dependencies.
+- `Makefile.toml` defines the local tasks. `.github/workflows/dependencies.yml` checks dependencies. `.github/workflows/release.yml` builds and publishes tagged releases. No tracked workflow runs the full source checks on pull requests, merge queues or branch pushes.
 - `openwiki/` is the sole maintained repository knowledge surface. Do not create a competing `docs/` or wiki root.
 
 ## Before Changing Anything

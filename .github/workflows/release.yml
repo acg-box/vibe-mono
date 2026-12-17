@@ -1,14 +1,14 @@
 name: Release
 
 permissions:
-  contents: write
+  contents: read
 
 env:
   CARGO_REGISTRIES_CRATES_IO_PROTOCOL: sparse
   CARGO_TERM_COLOR: always
 
-  MOLD_VERSION: 2.41.0
-  MOLD_X86_64_LINUX_SHA256: a3696680d99e692970590a178bc3a33d78d60d1c6dc9db7a11b557b02b751f5d
+  MOLD_VERSION: 3.0.0
+  MOLD_X86_64_LINUX_SHA256: 6c90d4a474c7c0409dfb575be03a5345878ac14fdba18de8b40fa58c60121189
 
   RUST_BACKTRACE: full
 
@@ -17,11 +17,12 @@ on:
     tags:
       - "v[0-9]+.[0-9]+.[0-9]+"
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+concurrency: ${{ github.workflow }}-${{ github.ref }}
 
 jobs:
+  dependencies:
+    uses: ./.github/workflows/dependencies.yml
+
   build:
     name: Build ${{ matrix.target.name }} package
     runs-on: ${{ matrix.target.os }}
@@ -46,16 +47,13 @@ jobs:
             },
           ]
     steps:
-      - name: Fetch latest code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Set up Rust toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@166cdcfd11aee3cb47222f9ddb555ce30ddb9659 # v1.17.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          cache: true
+          persist-credentials: false
 
-      - name: Add target
-        run: rustup target add ${{ matrix.target.name }}
+      - uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
+        with:
+          target: ${{ matrix.target.name }}
 
       # The build script embeds Git SHA, which can change without a Rust source fingerprint change.
       - name: Remove cached package outputs
@@ -85,53 +83,26 @@ jobs:
             -C link-self-contained=-linker \
             -C "link-arg=-B${{ steps.mold.outputs.mold_libexec }}"
 
-      - name: Verify mold-linked binary identity (Linux)
-        if: matrix.target.name == 'x86_64-unknown-linux-gnu'
-        shell: bash
-        run: |
-          set -euo pipefail
-          binary="target/${{ matrix.target.name }}/release/name_placeholder"
-          version="$("${binary}" --version)"
-          expected_suffix="-${GITHUB_SHA}-${{ matrix.target.name }}"
-          case "${version}" in
-            *"${expected_suffix}") ;;
-            *)
-              echo "Unexpected binary identity: ${version}" >&2
-              exit 1
-              ;;
-          esac
-          readelf --string-dump=.comment \
-            "${binary}" \
-            | grep -F "mold ${MOLD_VERSION}"
-
       - name: Build with platform linker
         if: matrix.target.name != 'x86_64-unknown-linux-gnu'
         run: cargo build -p name_placeholder --release --locked --target ${{ matrix.target.name }}
 
-      - name: Verify binary identity (macOS)
-        if: matrix.target.name == 'aarch64-apple-darwin'
+      - name: Verify tag, commit and target
         shell: bash
         run: |
           set -euo pipefail
-          version="$(target/${{ matrix.target.name }}/release/name_placeholder --version)"
-          expected_suffix="-${GITHUB_SHA}-${{ matrix.target.name }}"
-          case "${version}" in
-            *"${expected_suffix}") ;;
-            *)
-              echo "Unexpected binary identity: ${version}" >&2
-              exit 1
-              ;;
-          esac
-
-      - name: Verify binary identity (Windows)
-        if: matrix.target.name == 'x86_64-pc-windows-msvc'
-        shell: pwsh
-        run: |
-          $version = & "target/${{ matrix.target.name }}/release/name_placeholder.exe" --version
-          $expectedSuffix = "-$env:GITHUB_SHA-${{ matrix.target.name }}"
-          if (-not $version.EndsWith($expectedSuffix)) {
-            throw "Unexpected binary identity: $version"
-          }
+          target="${{ matrix.target.name }}"
+          binary="target/$target/release/name_placeholder"
+          if [[ $RUNNER_OS == Windows ]]; then binary+=.exe; fi
+          version="$("$binary" --version)"
+          expected="name_placeholder ${GITHUB_REF_NAME#v}-$GITHUB_SHA-$target"
+          if [[ ${version%$'\r'} != "$expected" ]]; then
+            echo "Expected '$expected', got '$version'" >&2
+            exit 1
+          fi
+          if [[ $RUNNER_OS == Linux ]]; then
+            readelf --string-dump=.comment "$binary" | grep -F "mold $MOLD_VERSION"
+          fi
 
       - name: Pack (macOS)
         if: matrix.target.os == 'macos-latest'
@@ -152,30 +123,23 @@ jobs:
           tar -czf "${{ matrix.target.archive }}" name_placeholder
 
       - name: Upload artifact
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           archive: false
           if-no-files-found: error
           path: ${{ matrix.target.archive }}
           retention-days: 1
 
-  # release:
-  #   name: Release
-  #   runs-on: ubuntu-latest
-  #   steps:
-  #     - name: Publish
-  #       uses: softprops/action-gh-release@v3
-  #       with:
-  #         discussion_category_name: Announcements
-  #         generate_release_notes: true
-
   release:
     name: Release
     runs-on: ubuntu-latest
-    needs: [build]
+    needs: [build, dependencies]
+    permissions:
+      contents: write
+      discussions: write
     steps:
       - name: Download artifacts
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           digest-mismatch: error
           merge-multiple: true
@@ -194,26 +158,28 @@ jobs:
           unzip -t artifacts/name_placeholder-x86_64-pc-windows-msvc.zip
 
       - name: Publish
-        uses: softprops/action-gh-release@3d0d9888cb7fd7b750713d6e236d1fcb99157228 # v3.0.2
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         with:
           discussion_category_name: Announcements
           generate_release_notes: true
+          fail_on_unmatched_files: true
           files: artifacts/*
 
   publish-on-crates-io:
     name: Publish on crates.io
+    if: vars.PUBLISH_TO_CRATES_IO == 'true'
+    needs: release
     runs-on: ubuntu-latest
     steps:
-      - name: Fetch latest code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Set up Rust toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@166cdcfd11aee3cb47222f9ddb555ce30ddb9659 # v1.17.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          cache: true
+          persist-credentials: false
 
-      - name: Login
-        run: cargo login ${{ secrets.CARGO_REGISTRY_TOKEN }}
+      - uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
+        with:
+          cache: false
 
       - name: Publish
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
         run: cargo publish -p name_placeholder --locked
