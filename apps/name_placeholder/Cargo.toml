@@ -15,6 +15,9 @@ version.workspace     = true
 [package.metadata.docs.rs]
 all-features = true
 
+[lints]
+workspace = true
+
 [build-dependencies]
 # crates.io
 vergen-gitcl = { workspace = true }

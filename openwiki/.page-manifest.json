@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/architecture-and-runtime.md": {
+      "gitHead": "3ec54864bfc4004783541c01b2518689339073da",
+      "sourceFingerprint": "sha256:d290332126540f16cb4f6c63fb25dc77c95541f6f736374946e7170b67a227a0",
+      "pageVersion": "sha256:0592b046ef4bbbeee635c9a86a2f0523cc3e13965211089669e7076e06493019",
+      "completedBy": "codex",
+      "completedRunId": "e102d96a-bec4-46c5-a947-81b4ea0e2888"
+    },
+    "/openwiki/knowledge-maintenance.md": {
+      "gitHead": "3ec54864bfc4004783541c01b2518689339073da",
+      "sourceFingerprint": "sha256:d290332126540f16cb4f6c63fb25dc77c95541f6f736374946e7170b67a227a0",
+      "pageVersion": "sha256:a0cf71a8bfb1f756f9621f0f0827e803aef2428d0acc8dc12521f0ce30dcd53f",
+      "completedBy": "codex",
+      "completedRunId": "e102d96a-bec4-46c5-a947-81b4ea0e2888"
+    },
+    "/openwiki/operations.md": {
+      "gitHead": "3ec54864bfc4004783541c01b2518689339073da",
+      "sourceFingerprint": "sha256:d290332126540f16cb4f6c63fb25dc77c95541f6f736374946e7170b67a227a0",
+      "pageVersion": "sha256:13b2012be0557f7d79fde6e931fb367c661f9a73309d966d136b251531908fe1",
+      "completedBy": "codex",
+      "completedRunId": "e102d96a-bec4-46c5-a947-81b4ea0e2888"
+    },
+    "/openwiki/quickstart.md": {
+      "gitHead": "3ec54864bfc4004783541c01b2518689339073da",
+      "sourceFingerprint": "sha256:d290332126540f16cb4f6c63fb25dc77c95541f6f736374946e7170b67a227a0",
+      "pageVersion": "sha256:8363e64c5c73a0c3beb014c7fad65882e93737954e8ec55f6f90b5894331adeb",
+      "completedBy": "codex",
+      "completedRunId": "e102d96a-bec4-46c5-a947-81b4ea0e2888"
+    },
+    "/openwiki/template-adoption.md": {
+      "pageVersion": "sha256:c9fd912db5dae6c33ab7406e9385168a65bd7bc4555b68cc5e8d117b8e7a22d6",
+      "completedBy": "codex",
+      "completedRunId": "5d5bd658-a51f-4aea-83b2-b61fe0d59de8",
+      "gitHead": "3ec54864bfc4004783541c01b2518689339073da",
+      "sourceFingerprint": "sha256:d290332126540f16cb4f6c63fb25dc77c95541f6f736374946e7170b67a227a0"
+    }
+  }
+}

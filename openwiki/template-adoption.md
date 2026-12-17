@@ -15,8 +15,8 @@ sources:
     resource: repo://scripts/list-template-markers.ts
 generated: { by: "codex", at: "2026-08-27T08:17:37.266Z" }
 verified:
-  - by: openwiki/0.4.2
-    at: 2026-08-27T08:17:37.266Z
+  - by: openwiki/0.10.0
+    at: 2026-12-17T16:04:49.738Z
 ---
 
 # Template Adoption
