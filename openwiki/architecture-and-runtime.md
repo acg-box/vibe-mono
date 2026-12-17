@@ -4,8 +4,8 @@ title: Architecture And Runtime
 description: Explains workspace ownership, runtime and tool boundaries, CLI behavior, and generated state.
 tags: [architecture, runtime, typescript, rust]
 verified:
-  - by: openwiki/0.4.3
-    at: 2026-08-27T11:51:28.056Z
+  - by: openwiki/0.10.0
+    at: 2026-12-17T15:59:34.348Z
 sources:
   - id: openwiki-source-4d1d392666be6dfdd7a91a2e
     resource: repo://.github/workflows/release.yml
@@ -15,6 +15,8 @@ sources:
     resource: repo://.oxfmtrc.json
   - id: openwiki-source-bbf3d58bf1c2c539fc59e66c
     resource: repo://.oxlintrc.json
+  - id: openwiki-source-27406d23c7732a24a700fbf9
+    resource: repo://apps/name_placeholder/Cargo.toml
   - id: openwiki-source-651d1fb6c9e49916a916ab51
     resource: repo://Cargo.toml
   - id: openwiki-source-c8b1a2a9f2113ec43d4066da
@@ -27,7 +29,7 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-b7793decf9d7c9ba48e57e0f
     resource: repo://rust-toolchain.toml
-generated: { by: "codex", at: "2026-08-27T11:51:28.056Z" }
+generated: { by: "codex", at: "2026-12-17T15:59:34.348Z" }
 ---
 
 # Architecture And Runtime
@@ -42,20 +44,21 @@ The repository is intentionally a small monorepo template with lanes for later g
 | `apps/name_placeholder/` | Current Rust binary package and all package-specific metadata |
 | `scripts/` | Repository-maintenance TypeScript programs and their colocated tests |
 | `packages/` | Reusable, language-neutral shared packages; currently only `.gitkeep` |
-| `Cargo.toml` | Rust workspace membership (`apps/*`), resolver 3, shared package metadata, the standard `release` profile, and shared dependency versions |
+| `Cargo.toml` | Explicit Rust members, resolver 3, shared metadata, lints, release profile and dependency versions |
 | `Cargo.lock` | Locked dependency graph used by release commands with `--locked` |
 | `rust-toolchain.toml` | Stable toolchain selection with the minimal profile and the Clippy component; nightly rustfmt remains a separately invoked toolchain |
 | `.node-version` and `package.json` | Exact Node.js and npm runtime contract for repository-maintenance scripts and npm operations |
 | `package-lock.json` | Locked repository-local TypeScript compiler, Node type definitions, Oxfmt, Oxlint, and type-aware lint backend graph |
 | `tsconfig.json` | Strict, erasable, NodeNext TypeScript contract for `scripts/**/*.ts` |
 | `.oxfmtrc.json` and `.oxlintrc.json` | TypeScript formatting and type-aware lint policy |
-| `Makefile.toml` | Repository-native validation task contracts |
+| `Makefile.toml` | Separate local source checks and network-backed dependency checks |
+| `deny.toml` | Advisory, license, version and source policy for the Cargo graph |
 | `.github/` | CI, release, dependency automation, and reusable composite actions; no CodeQL workflow is currently retained |
 | `openwiki/` | Maintained repository knowledge and agent routing |
 
 The root is a virtual Cargo workspace, not a package. `apps/name_placeholder/Cargo.toml` inherits common metadata, declares the build script, selects dependencies, and names the package. The accepted workspace-first layout was introduced in commit `4f91ab1`, moving the prior root CLI without changing its runtime behavior and reserving `packages/` for future reuse.
 
-**Ownership invariant:** put runnable product surfaces in `apps/`, repository-maintenance programs in `scripts/`, and genuinely reusable code in `packages/`. Add a Rust package lane to workspace membership deliberately; the current `apps/*` pattern does not include `packages/*`, and non-Rust packages never belong in Cargo membership.
+Add each Rust app to `workspace.members` and set `workspace = true` in its `[lints]` table. This keeps a site such as `apps/web/` outside Cargo's manifest search. The app inherits the workspace rules. The Clippy tasks turn warnings into errors for checks and fixes.
 
 Sources: `Cargo.toml`, `rust-toolchain.toml`, `package.json`, `tsconfig.json`, `apps/name_placeholder/Cargo.toml`, `scripts/list-template-markers.ts`, `packages/.gitkeep`, `Makefile.toml`, `.github/actions/install-mold/action.yml`; historical evidence: commit `4f91ab1`.
 
@@ -68,7 +71,7 @@ Repository-maintenance TypeScript runs directly on Node.js `26.8.1`, as selected
 - The repository-local Oxlint executable and `oxlint-tsgolint` backend own syntax and type-aware lint. Compiler diagnostics remain separate because Oxlint is not the compiler authority.
 - Node's built-in test runner executes colocated `*.test.ts` integration tests.
 
-`Makefile.toml` runs the TypeScript compiler, Oxfmt, and Oxlint through their explicit `node_modules` paths with Node. `npm ci --ignore-scripts` installs TypeScript, `@types/node`, Oxfmt, Oxlint, `oxlint-tsgolint`, and their resolved dependencies from `package-lock.json`. The host owns Node/npm bootstrap, but the repository manifest and lock own these Node ecosystem tool implementations.
+`Makefile.toml` invokes TypeScript, Oxfmt and Oxlint through local `node_modules` paths. The manifests select a single minor series per direct dependency. `npm ci --ignore-scripts` installs the exact development graph in `package-lock.json`. Cargo uses `Cargo.lock` for locked builds. See [Operations](operations.md) for the separate `cargo make check-deps` checks.
 
 The compiler contract requires strict checking, `noUncheckedIndexedAccess`, exact optional-property semantics, NodeNext ESM, explicit TypeScript import extensions, and syntax that Node can erase without transformation. Runtime enums, runtime namespaces, parameter properties, TypeScript path aliases, and unchecked type assertions are outside this script profile.
 
@@ -108,9 +111,9 @@ Sources: `apps/name_placeholder/src/main.rs`, `apps/name_placeholder/src/cli.rs`
 
 ## Build Metadata
 
-`apps/name_placeholder/build.rs` uses `vergen-gitcl` to expose the target triple and Git SHA at compile time. If adding the Git instructions fails—for example in a crates.io package without usable Git metadata—the script sets `VERGEN_GIT_SHA=crates.io`. Failure to add target-triple instructions or to perform final emission still fails the build.
+`apps/name_placeholder/build.rs` uses `vergen-gitcl` to emit the target triple and Git SHA at compile time. A packaged crate can read its SHA from `.cargo_vcs_info.json` outside Git. The script sets `VERGEN_GIT_SHA=crates.io` only if adding the Git instructions returns an error. A source copy without either form of metadata can fail to compile.
 
-The standard `release` profile enables thin LTO. The release workflow builds each target with `--release --locked`; target-specific binaries are emitted under `target/<triple>/release/`.
+The `release` profile enables thin LTO. Each release build uses `--release --locked` and writes the target binary under `target/<triple>/release/`. Before packaging, the workflow compares `--version` with the tag version, commit SHA and target. The Linux check also verifies the mold version in the ELF file.
 
 `rust-toolchain.toml` selects stable with the minimal profile and installs only Clippy because the repository lint gate invokes it. Rust formatting remains the explicit `rustup run nightly cargo fmt --all` task, so nightly rustfmt is managed separately. The release workflow uses the pinned toolchain setup action with caching and adds each matrix target before building.
 

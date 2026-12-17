@@ -6,10 +6,14 @@ tags: [operations, validation, release, dependencies]
 sources:
   - id: openwiki-source-79b37831c9c81206da1d88ec
     resource: repo://.github/dependabot.yml
+  - id: openwiki-source-221fbcadfaee50736b8d2109
+    resource: repo://.github/workflows/dependencies.yml
   - id: openwiki-source-4d1d392666be6dfdd7a91a2e
     resource: repo://.github/workflows/release.yml
   - id: openwiki-source-7437def7410a3f1ed2549b16
     resource: repo://.node-version
+  - id: openwiki-source-845ef3fba7d5519c73daee5e
+    resource: repo://deny.toml
   - id: openwiki-source-c8b1a2a9f2113ec43d4066da
     resource: repo://Makefile.toml
   - id: openwiki-source-5093b074f16e0b77479219b2
@@ -20,10 +24,10 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-b7793decf9d7c9ba48e57e0f
     resource: repo://rust-toolchain.toml
-generated: { by: "codex", at: "2026-08-27T11:51:28.056Z" }
+generated: { by: "codex", at: "2026-12-17T15:59:34.348Z" }
 verified:
-  - by: openwiki/0.4.3
-    at: 2026-08-27T11:51:28.056Z
+  - by: openwiki/0.10.0
+    at: 2026-12-17T15:59:34.348Z
 ---
 
 # Operations And Validation
@@ -41,11 +45,10 @@ Repository-native tasks are declared in `Makefile.toml` and invoked with `cargo 
 | `cargo-make` | Every `cargo make` entrypoint |
 | `taplo` | TOML format tasks |
 | `cargo-vstyle` | vstyle tasks and the composite lint/full gates |
-| `cargo-nextest` | test tasks |
+| `cargo-nextest` | Rust tests |
+| `cargo-machete`, `cargo-deny` and npm | `check-deps` and its individual checks |
 
-`rust-toolchain.toml` selects stable with the minimal profile and installs only Clippy because the repository lint gate invokes it. The `fmt-rust` task continues to invoke nightly rustfmt explicitly through `rustup run nightly`, outside the stable component declaration. The release and crates.io jobs use the pinned toolchain setup action with caching and do not request components in workflow YAML. Third-party Cargo tools remain separate prerequisites. `.node-version`, `package.json`, and `package-lock.json` pin Node.js, npm, the local TypeScript compiler, Node type definitions, Oxfmt, Oxlint, and `oxlint-tsgolint`. Run `npm ci --ignore-scripts` before a TypeScript task or the full aggregate. Repository tasks validate but do not install dependencies. Source validation is local-only; tracked GitHub Actions do not install or run this complete tool graph for pull requests, merge queues, or branch pushes.
-
-Sources: `rust-toolchain.toml`, `Makefile.toml`, `.node-version`, `package.json`, `package-lock.json`, `.github/workflows/release.yml`.
+The Rust toolchain file selects stable with the minimal profile and Clippy. Install nightly rustfmt separately for `fmt-rust`. Use the exact Node.js and npm versions in `package.json`. Run `npm ci --ignore-scripts` before a TypeScript check or `cargo make check`. The dependency checks can read the lockfiles without `node_modules`.
 
 `Makefile.toml` sets `default_to_workspace = false` and `skip_core_tasks = true`, so repository tasks run from the repository root without per-task workspace overrides or cargo-make core hooks.
 
@@ -81,18 +84,20 @@ This diagnostic order covers TypeScript typechecking, Rust compilation/static an
 | `lint-fix-rust` | Same locked Clippy policy with `--fix --allow-dirty` | Yes |
 | `lint-typescript` | Run `node node_modules/oxlint/bin/oxlint scripts` with the checked-in type-aware deny policy | No |
 | `lint-fix-typescript` | Run the same local Oxlint path with safe `--fix`; suggestions and dangerous fixes remain disabled | Yes |
-| `lint-vstyle` | Composite: `lint-vstyle-rust` | No |
-| `lint-vstyle-rust` | `cargo --locked vstyle curate --language rust --workspace --all-features --strict` | No |
-| `lint-fix-vstyle` | Composite: `lint-fix-vstyle-rust` | Yes |
-| `lint-fix-vstyle-rust` | `cargo --locked vstyle tune --language rust --workspace --all-features --strict` | Yes |
+| `lint-vstyle` | `cargo --locked vstyle curate --language rust --workspace --all-features --strict` | No |
+| `lint-fix-vstyle` | `cargo --locked vstyle tune --language rust --workspace --all-features --strict` | Yes |
+| `check-deps` | Run the three dependency checks below | Tool caches only |
+| `check-unused` | `cargo machete` | No |
+| `check-rust-deps` | `cargo deny --locked --all-features check` | Tool caches only |
+| `check-node-deps` | `npm audit --package-lock-only --ignore-scripts` | Tool caches only |
 | `list-template-markers` | Run the tracked-file marker inventory through Node.js | No |
 | `test` | Composite: `test-rust`, `test-typescript` | Build/tool caches only |
 | `test-rust` | `cargo nextest run --locked --workspace --all-targets --all-features` | Build cache only |
 | `test-typescript` | `node --test` over the discovered `*.test.ts` files | Tool cache only |
 
-The Clippy tasks deny `clippy::all`, `clippy::too_many_lines`, `clippy::unwrap_used`, `clippy::use_self`, `clippy::wildcard_imports`, `missing-docs`, `unused-crate-dependencies`, and all warnings. `clippy.toml` allows unwrap only in tests, sets a 120-line threshold, and warns on wildcard imports. Rust formatting intentionally uses nightly features from `.rustfmt.toml`. TOML selection uses Git-tracked paths in the `fmt-toml` tasks; `.taplo.toml` supplies formatting policy, including a scoped `reorder_arrays = false` rule for `Makefile.toml` while global `reorder_keys = true` remains active.
+Each Rust member inherits `[workspace.lints]` from `Cargo.toml`. Both Clippy tasks pass `-D warnings` for all features and targets. `clippy.toml` allows unwraps in tests, sets a 120-line threshold and warns on wildcard imports. Rust formatting uses nightly features. Taplo preserves the order of the command arguments in `Makefile.toml`.
 
-The TypeScript compiler enables strict checking, indexed-access uncertainty, exact optional-property semantics, control-flow checks, and Node-erasable syntax. Oxlint uses the locked `oxlint-tsgolint` backend for rules that require type information and denies correctness, suspicious, and performance diagnostics plus explicit `any`, unsafe type operations, non-null assertions, unhandled or misused promises, non-`Error` throws, and non-exhaustive switches. Warnings and unused suppression directives fail the task. Oxfmt is the sole TypeScript formatter. The npm lock contains TypeScript, Oxfmt, Oxlint, `oxlint-tsgolint`, Node type definitions, and their platform-specific optional packages. `.npmrc` disables lifecycle scripts and requires exact saved versions.
+TypeScript checks strict types, indexed access, optional properties, control flow and syntax that Node can erase. Oxlint uses `oxlint-tsgolint` for type-aware rules. The task treats warnings and unused suppression directives as errors. Oxfmt formats the TypeScript files. `.npmrc` disables install scripts and saves new versions with `~`. The lockfile records exact versions.
 
 History: commit `452039e` separated `cargo check` from Clippy and made task contracts explicit; `b250fc0` split vstyle wrappers by language for monorepo extension.
 
@@ -135,26 +140,25 @@ Sources: `README.md`, `Cargo.toml`, `.github/workflows/release.yml`.
 
 No tracked GitHub Actions workflow validates pull requests, merge queues, or branch pushes. Run `cargo make check` locally before integration; this repository does not define an independent hosted reproduction of that result.
 
-Repository-owned tracked Actions are reserved for tag-based release and publishing work. This policy removes repository-owned hosted PR feedback and its runner latency and resource use. GitHub organization or enterprise rulesets can still inject checks that are not controlled by this repository's YAML; audit that provider configuration separately. Revisit this policy if local-only validation no longer provides sufficient integration confidence or if the repository again requires an enforceable pre-merge gate.
+## Dependency Checks
 
-The former CodeQL workflow has also been removed, so no tracked workflow provides hosted security-analysis coverage. Actions used by the release pipeline remain SHA-pinned; preserve that supply-chain posture when updating them. Dependabot still covers Cargo, root npm, and GitHub Actions. Its `typescript-toolchain` group contains `@types/node`, Oxfmt, Oxlint, `oxlint-tsgolint`, and TypeScript so the repository-local compiler, formatter, linter, and type-aware backend update together.
+Run `cargo make check-deps` after a dependency change. The command needs network access for current advisory data. It does not apply fixes. Review a cargo-machete finding before removing a dependency. Check feature flags and target-specific code first.
 
-Sources: `Makefile.toml`, `.github/workflows/release.yml`, `.github/dependabot.yml`.
+`deny.toml` rejects yanked crates, wildcard dependencies and unknown registries or Git sources. It lists permitted licenses and reports duplicate versions as warnings. Review the dependency path before updating the lockfile. The npm audit includes development tools.
+
+The read-only workflow in `.github/workflows/dependencies.yml` runs at 05:17 UTC each Monday and when the release workflow calls it. Dependabot proposes updates for Cargo, npm and GitHub Actions. Its npm group includes `@types/node`, Oxfmt, Oxlint, `oxlint-tsgolint` and TypeScript. Review the resolved versions in both lockfiles. Keep external actions pinned to verified commits.
 
 ## Release Pipeline
 
-A tag matching `v<major>.<minor>.<patch>` triggers `.github/workflows/release.yml`:
+A tag in the form `v<major>.<minor>.<patch>` starts the release workflow.
 
-1. Select stable minimal from `rust-toolchain.toml` and preserve the toolchain action cache without requesting extra components. Then remove cached outputs for the workspace binary and build `name_placeholder` with the standard release profile and `--locked` for Apple arm64, Linux x86_64 GNU, and Windows x86_64 MSVC. The standard release profile uses thin LTO. Dependency caches remain reusable, but the application code generation and final link must run for the tag source. macOS continues to use Apple ld, and Windows continues to use MSVC link.exe. Linux first downloads the pinned mold archive over HTTPS, verifies its SHA-256 digest and reported version, then invokes `cargo rustc --release --locked` with target-specific linker flags that replace Rust's self-contained LLD with mold.
-2. Execute each native binary before packaging and require its reported source SHA and target triple to match the workflow source and matrix target. Also require the Linux binary's ELF `.comment` section to report the pinned mold version. A missing linker, checksum or version mismatch, unsupported linker flags, identity mismatch, or absent mold marker fails that matrix branch before packaging.
-3. Package macOS/Windows as ZIP and Linux as tar.gz using the explicit archive name in each matrix entry. Upload each archive without an extra artifact wrapper, fail if it is missing, and retain it for one day.
-4. After every matrix build succeeds, download matching archives into `artifacts/` with digest mismatches treated as errors and decompression disabled.
-5. Require exactly the three expected filenames and test each ZIP or tar.gz for readability before publishing a GitHub Release with generated notes. Missing, extra, renamed, corrupt, or digest-mismatched artifacts block this branch before publication.
-6. Independently publish package `name_placeholder` to crates.io using the configured repository secret.
+1. Run the dependency workflow and the three native builds. Each build selects its Rust target, removes the cached app output and builds `name_placeholder` with `--release --locked`. Apple arm64 and Windows x86_64 MSVC use the platform linker. Linux x86_64 GNU uses the verified mold archive. Keep its version and checksum together.
+2. Compare the package name, version without the tag's `v` prefix, commit SHA and target with the binary's `--version` output. On Linux, also verify the mold version in the ELF `.comment` section.
+3. Upload the two ZIP files and the Linux tarball without another archive layer. GitHub keeps these build artifacts for one day.
+4. After all builds and dependency checks pass, verify the downloaded digests, names, count and archive integrity. Only the release job can write repository contents and discussions. It publishes the three files with generated notes and starts an Announcements discussion.
+5. For crates.io publication, set the repository variable `PUBLISH_TO_CRATES_IO` to `true` and configure the `CARGO_REGISTRY_TOKEN` secret. The job runs only after the GitHub release succeeds. Only the `cargo publish` step receives the token. If this step fails, check the registry and the existing GitHub release before retrying.
 
-The Linux linker selection does not change the standard release profile: it still uses thin LTO. Mold changes only the final link step; it does not remove dependency or workspace compilation, LLVM code generation, or LTO.
-
-The crates.io job does not depend on the build or GitHub release jobs; GitHub Actions may run it concurrently. A failure in one branch does not imply the other branch never ran. The explicit archive names form a contract across the matrix, upload, download pattern, verification commands, and release files. The pinned mold version and SHA-256 value form an additional Linux supply-chain contract: update them together and preserve both the version check and post-link provenance check. All names, package selectors, and archive paths are still template placeholders and must change together during [Template Adoption](template-adoption.md#4-reconcile-build-and-release).
+The workflow file defines the current publication order. For identity changes, keep package names, archive paths and the CLI version text consistent across the manifest, build and release checks.
 
 Sources: `.github/workflows/release.yml`, `.github/actions/install-mold/action.yml`, `.github/actions/install-mold/install-mold.sh`, `Cargo.toml`, `apps/name_placeholder/Cargo.toml`.
 

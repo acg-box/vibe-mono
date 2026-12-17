@@ -1,6 +1,8 @@
 ---
 type: "Reference"
 title: "Knowledge Maintenance"
+description: Records documentation ownership, change review and evidence for the current build and release process.
+tags: [documentation, maintenance, validation]
 openwiki_generated: true
 sources:
   - id: openwiki-source-4d1d392666be6dfdd7a91a2e
@@ -15,14 +17,12 @@ sources:
     resource: repo://package-lock.json
   - id: openwiki-source-5b54a58d1b51cd490b0e7162
     resource: repo://package.json
-  - id: openwiki-source-23775c3de52f3ab95a13cb8b
-    resource: repo://README.md
   - id: openwiki-source-b7793decf9d7c9ba48e57e0f
     resource: repo://rust-toolchain.toml
-generated: { by: "codex", at: "2026-08-27T11:51:28.056Z" }
+generated: { by: "codex", at: "2026-12-17T15:59:34.348Z" }
 verified:
-  - by: openwiki/0.4.3
-    at: 2026-08-27T11:51:28.056Z
+  - by: openwiki/0.10.0
+    at: 2026-12-17T15:59:34.348Z
 ---
 
 # Knowledge Maintenance
@@ -128,14 +128,14 @@ Sources: Git history at commits `7c80c51`, `69eb753`, and `4f91ab1`.
 
 ## Migration Drift Audit
 
-**Status:** active evidence. **Owner:** maintainers. **Last verified:** 2026-08-27 against working-tree HEAD `796e79f` with the Node/npm runtime roll, project-local Node tool graph, Rust component declaration, task graph, release profile, and README updates in this change.
+Maintainers checked the working tree based on `3ec5486` on 2026-12-17.
 
-- **Watched claims:** `openwiki/` is the only maintained knowledge root; all five pages are reachable from `quickstart.md`; the task graph exposes `check` as the aggregate of `typecheck`, `lint`, and `test`, with typecheck running only project-local TypeScript `tsc --noEmit`, Clippy owning Rust compilation/static analysis, project-local Oxlint owning TypeScript lint, and nextest owning Rust tests; `fmt` remains independent, and `lint-fix` and `list-template-markers` remain available; Node.js `26.8.1` and npm `11.19.0` are exact runtime pins; TypeScript, Oxfmt, Oxlint, and `oxlint-tsgolint` remain project dependencies and lockfile contracts; the standard `release` profile uses thin LTO; `rust-toolchain.toml` selects stable with the minimal profile and only the Clippy component, while nightly rustfmt remains an explicit separate invocation; the release workflow's toolchain setup retains caching without requesting components; release targets and artifact paths match the workflow; and no recurring OpenWiki automation is authorized.
-- **Evidence anchors:** `README.md`, `Cargo.toml`, `rust-toolchain.toml`, `Makefile.toml`, app source/manifests, `.node-version`, `package.json`, `package-lock.json`, `tsconfig.json`, Oxc configuration, TypeScript scripts/tests, tracked workflows, `.github/actions/install-mold/action.yml`, `.github/actions/install-mold/install-mold.sh`, `.gitignore`, `.taplo.toml`, and the five OpenWiki pages.
-- **Checks run (2026-08-27):** `mise exec node@26.8.1 -- npm ci --ignore-scripts` passed; direct project-local TypeScript, Oxfmt check, and type-aware Oxlint commands passed; `mise exec node@26.8.1 -- cargo make check` passed with TypeScript, Clippy, Oxlint, vstyle, nextest, and Node test execution; and rustup readback executed the declared stable Clippy component plus the separately managed nightly rustfmt.
-- **Recommended reverse checks:** after relevant changes, resolve Markdown links; compare task names/dependencies with `Makefile.toml`, including `check`'s single dependency path through `typecheck`, `lint`, and `test`; compare workflow triggers/jobs/`needs`, toolchain setup inputs, and release paths with tracked YAML; compare Rust runtime claims with `main.rs`, `cli.rs`, and `build.rs`; compare TypeScript runtime claims with `.node-version`, manifests/configuration, scripts, and tests; scan for retired release-profile names, retired check task names, global TypeScript/Oxfmt/Oxlint command paths, unexpected declared Rust components beyond Clippy, per-task `workspace = false`, `docs/`, `check-docs`, scheduled-automation, duplicate formatter, and placeholder claims; run `actionlint`, dependency-integrity checks, `git diff --check`, and applicable source checks; verify `openwiki/_plan.md` is absent after generation.
-- **Verdict:** pass for the current source/config alignment and focused checks above. Future OpenWiki changes must complete their page-job lifecycle before documentation readiness is claimed.
-- **Required updates:** rerun the reverse checks after changes to source/config, page routing, knowledge authority, validation, or automation policy. Any mismatch blocks documentation readiness.
+- The five pages share one knowledge root. Start with [Quickstart](quickstart.md). Use [Operations](operations.md) for the current release sequence and dependency policy.
+- Compare `cargo make check` with the TypeScript, lint and test tasks in `Makefile.toml`. Keep `fmt`, `lint-fix`, `list-template-markers` and `check-deps` separate. The local Node tools come from `package-lock.json`. Node.js 26.8.1 and npm 11.19.0 are exact runtime pins.
+- Check the Rust member list, inherited lints, stable minimal toolchain with Clippy, separate nightly rustfmt and thin LTO against both Cargo manifests and `rust-toolchain.toml`.
+- Check both workflows for triggers, permissions, dependencies and publication conditions. Each matrix build selects its target, uses the standard locked release profile and verifies identity before it packages the binary. The weekly task checks dependencies only.
+- Local checks covered a frozen npm install, source tests and lint, dependency audits, formatting checks, `actionlint`, a macOS build and a Cargo publication dry run. Remote release jobs and uploads were outside this verification.
+- Review the links, commands and evidence after each relevant change. Keep the template adoption checklist separate from the current release procedure.
 
 ## Durable Decisions
 
@@ -152,6 +152,6 @@ Promotion must name and update a real contract, procedure, current-state referen
 ## Current Maintenance Boundary
 
 - `openwiki/` is the only repository knowledge root; `docs/` and its Decodex task no longer exist.
-- No tracked workflow validates source changes or OpenWiki. Run source checks locally, use the OpenWiki resumable page-job lifecycle for authorized refreshes, and review links, source citations, commands, routing, and drift explicitly when knowledge changes.
+- Run source checks locally. The scheduled dependency check covers the dependency graph only. Use OpenWiki page jobs to refresh knowledge and check links, evidence, commands and routing.
 - No recurring OpenWiki workflow is authorized. Start the OpenWiki resumable page-job lifecycle only when repository knowledge needs regeneration, then review every generated page against source authority.
 - Revisit this policy when OpenWiki validation or maintenance automation is explicitly approved, or when page ownership changes.
