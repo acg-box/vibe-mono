@@ -1,6 +1,8 @@
 ---
 type: "Reference"
 title: "Template Adoption"
+description: "Adapt the workspace, command names, runtime identity and release workflow when you start a project."
+tags: [template, adoption, maintenance]
 openwiki_generated: true
 sources:
   - id: openwiki-source-4d1d392666be6dfdd7a91a2e
@@ -13,10 +15,10 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-bc06f7fe5334bbc75a9075ce
     resource: repo://scripts/list-template-markers.ts
-generated: { by: "codex", at: "2026-08-27T08:17:37.266Z" }
+generated: { by: "codex", at: "2026-12-18T09:34:44.198Z" }
 verified:
   - by: openwiki/0.10.0
-    at: 2026-12-17T16:04:49.738Z
+    at: 2026-12-18T09:34:44.198Z
 ---
 
 # Template Adoption
@@ -77,7 +79,7 @@ Default boundaries are useful but not immutable:
 
 - Keep deployable/runnable products under `apps/`.
 - Put a library under `packages/` only when it is reused or intentionally public; avoid speculative packages.
-- Add real Rust package paths to root workspace membership. Never include non-Rust package directories in Cargo merely to mirror the filesystem.
+- Verify which packages match `apps/*` and `packages/*` with `cargo metadata --no-deps --format-version 1`. Adjust the globs or exclusions for directories without Rust manifests.
 - Keep shared versions/profiles/metadata at the root and package-specific declarations in package manifests.
 - Add new top-level owners such as `scripts/` or `artifacts/` only when they exist and have a durable boundary.
 - Keep repository-maintenance TypeScript in `scripts/`; do not move it into Cargo membership or a speculative reusable package.
@@ -96,7 +98,7 @@ Update together:
 - README download/install instructions and docs.rs/repository badges.
 - `Cargo.lock` after package identity/dependency changes.
 
-Check whether GitHub Release publication and registry publication should remain independent. The template runs crates.io publication without `needs: [build]`; changing that dependency is a release-policy decision, not just YAML cleanup.
+The GitHub release requires the builds and dependency checks. The crates.io job requires a successful release and the `PUBLISH_TO_CRATES_IO` variable set to `true`. Check the publication settings when you adopt the template.
 
 For Linux builds that use mold, reuse the template action instead of copying its
 download and verification script:
@@ -130,11 +132,12 @@ Do not recreate `docs/` or another knowledge root as a second authority.
 
 ## 6. Validate
 
-Run narrow checks while iterating, then the full available gate:
+Run `cargo make lint` for automatic fixes and `cargo make fmt` for formatting. The full local task includes both steps. Review their edits before you commit. Check dependencies after changing the manifests.
 
 ```sh
-cargo make fmt
 cargo make check
+git diff
+cargo make check-deps
 ```
 
 Also verify:
@@ -154,7 +157,7 @@ Independently validate OpenWiki links, cited paths, routing from `quickstart.md`
 Revisit this runbook when any of these occurs:
 
 - The repository is no longer a template.
-- The workspace changes from `apps/*`, gains shared packages, or changes the TypeScript scripts toolchain.
+- The workspace changes from `apps/*` and `packages/*`, gains shared packages, or changes the TypeScript scripts toolchain.
 - The CLI/runtime, app-data location, package identity, or release destinations change.
 - OpenWiki gains an authorized validation command or maintenance automation.
 - Repository automation changes what constitutes a required pre-merge or release gate.

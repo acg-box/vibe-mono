@@ -24,10 +24,10 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-b7793decf9d7c9ba48e57e0f
     resource: repo://rust-toolchain.toml
-generated: { by: "codex", at: "2026-12-17T15:59:34.348Z" }
+generated: { by: "codex", at: "2026-12-18T09:34:44.198Z" }
 verified:
   - by: openwiki/0.10.0
-    at: 2026-12-17T15:59:34.348Z
+    at: 2026-12-18T09:34:44.198Z
 ---
 
 # Operations And Validation
@@ -54,48 +54,38 @@ The Rust toolchain file selects stable with the minimal profile and Clippy. Inst
 
 ## Public Check Aggregate
 
-```sh
-cargo make check
-```
+Run `cargo make check` at the repository root. It runs `typecheck`, `lint`, `fmt`, `test`, in that order.
+The lint and formatting steps can change tracked files. Review the changes with
+`git diff`. If a tool reports an issue that it cannot fix, correct the source and
+run the task again. Use `cargo make check-deps` for dependency checks.
 
-`check` is the complete cargo-make source-validation aggregate. Its dependencies are `typecheck`, `lint`, and `test`; `typecheck` runs the repository-local TypeScript compiler with `--noEmit`, while lint's Clippy task owns Rust compilation/static analysis and test's nextest task owns Rust tests. It does not inspect or modify formatting; run the separate mutating `cargo make fmt` task when formatting needs correction. `Makefile.toml` establishes the dependency set but does not state a runtime ordering contract. After formatting is corrected, invoke the targeted commands explicitly in this recommended sequence when deterministic, fail-fast diagnosis matters:
-
-```sh
-cargo make typecheck
-cargo make lint
-cargo make test
-```
-
-This diagnostic order covers TypeScript typechecking, Rust compilation/static analysis, and tests after formatting has been corrected; it does not change the task definitions. `check` is the public aggregate for source validation, but it no longer includes the deleted Decodex `check-docs` task. Review OpenWiki separately with the focused checks in [Knowledge Maintenance](knowledge-maintenance.md#openwiki-drift-check).
+Run `cargo make lint` to apply available fixes or `cargo make fmt` to format
+the source. Use `cargo make test` to run the Rust and TypeScript suites.
 
 ## Complete Task Matrix
 
 | Task | Exact behavior | Mutates files? |
 | --- | --- | --- |
-| `check` | Composite: `typecheck`, `lint`, `test` | Build/tool caches only |
+| `check` | Run `typecheck`, `lint`, `fmt`, `test` in order | Yes |
 | `typecheck` | Run `node node_modules/typescript/bin/tsc --noEmit --project tsconfig.json` | Tool cache only |
 | `fmt` | Composite: `fmt-rust`, `fmt-toml`, `fmt-typescript` | Yes |
 | `fmt-rust` | `rustup run nightly cargo fmt --all` | Yes |
 | `fmt-toml` | `git ls-files -z -- '*.toml' \| xargs -0 taplo fmt` | Yes |
 | `fmt-typescript` | Run `node node_modules/oxfmt/bin/oxfmt` over `scripts/` and the owned TypeScript JSON configuration files | Yes |
-| `lint` | Composite: `lint-rust`, `lint-typescript`, `lint-vstyle` | No |
-| `lint-fix` | Composite: `lint-fix-rust`, `lint-fix-typescript`, `lint-fix-vstyle` | Yes |
-| `lint-rust` | Rust compilation/static analysis through workspace/all-target/all-feature Clippy with `--locked` and repository deny policy | Build cache only |
-| `lint-fix-rust` | Same locked Clippy policy with `--fix --allow-dirty` | Yes |
-| `lint-typescript` | Run `node node_modules/oxlint/bin/oxlint scripts` with the checked-in type-aware deny policy | No |
-| `lint-fix-typescript` | Run the same local Oxlint path with safe `--fix`; suggestions and dangerous fixes remain disabled | Yes |
-| `lint-vstyle` | `cargo --locked vstyle curate --language rust --workspace --all-features --strict` | No |
-| `lint-fix-vstyle` | `cargo --locked vstyle tune --language rust --workspace --all-features --strict` | Yes |
+| `lint` | Run `lint-rust`, `lint-typescript` and `lint-vstyle` | Yes |
+| `lint-rust` | Apply Clippy fixes with `--fix --allow-dirty` and the locked workspace, all-target, all-feature policy | Yes |
+| `lint-typescript` | Apply safe Oxlint fixes to `scripts` with the local type-aware configuration | Yes |
+| `lint-vstyle` | Run `cargo --locked vstyle tune --language rust --workspace --all-features --strict` | Yes |
 | `check-deps` | Run the three dependency checks below | Tool caches only |
 | `check-unused` | `cargo machete` | No |
-| `check-rust-deps` | `cargo deny --locked --all-features check` | Tool caches only |
+| `check-rust-deps` | `cargo deny --workspace --locked --all-features check` | Tool caches only |
 | `check-node-deps` | `npm audit --package-lock-only --ignore-scripts` | Tool caches only |
 | `list-template-markers` | Run the tracked-file marker inventory through Node.js | No |
 | `test` | Composite: `test-rust`, `test-typescript` | Build/tool caches only |
 | `test-rust` | `cargo nextest run --locked --workspace --all-targets --all-features` | Build cache only |
 | `test-typescript` | `node --test` over the discovered `*.test.ts` files | Tool cache only |
 
-Each Rust member inherits `[workspace.lints]` from `Cargo.toml`. Both Clippy tasks pass `-D warnings` for all features and targets. `clippy.toml` allows unwraps in tests, sets a 120-line threshold and warns on wildcard imports. Rust formatting uses nightly features. Taplo preserves the order of the command arguments in `Makefile.toml`.
+Each Rust member inherits `[workspace.lints]` from `Cargo.toml`. The Clippy task passes `-D warnings` for all features and targets. `clippy.toml` allows unwraps in tests, sets a 120-line threshold and warns on wildcard imports. Rust formatting uses nightly features. Taplo preserves the order of the command arguments in `Makefile.toml`.
 
 TypeScript checks strict types, indexed access, optional properties, control flow and syntax that Node can erase. Oxlint uses `oxlint-tsgolint` for type-aware rules. The task treats warnings and unused suppression directives as errors. Oxfmt formats the TypeScript files. `.npmrc` disables install scripts and saves new versions with `~`. The lockfile records exact versions.
 
@@ -199,9 +189,9 @@ no-global-linker, and fail-closed requirements.
 - Formatting issue: run `cargo make fmt`, inspect changes, then rerun `cargo make check`.
 - Rust compilation failure: resolve Clippy compilation/features/targets before interpreting downstream lint/test noise.
 - TypeScript check failure: resolve compiler diagnostics under the pinned Node/TypeScript versions before interpreting type-aware lint noise.
-- Clippy/vstyle failure: fix directly or use the matching `lint-fix*` task, then review all mutations before rerunning read-only gates.
-- Oxlint failure: fix the diagnostic directly or use `lint-fix-typescript` for safe fixes only; review every mutation before rerunning compiler, lint, and tests.
+- For a Clippy or vstyle failure, review the changes from `cargo make lint` and fix any remaining diagnostics.
+- For an Oxlint failure, check the reported rule and the TypeScript compiler output. Recheck the edited scripts with `cargo make check`.
 - Test failure: treat as a regression or broken assumption in the current diff until evidence shows an environment/tool issue.
 - Release failure: distinguish mold download/integrity/provenance, platform build, packaging/path, GitHub publication, and crates.io publication; they have different ownership and dependency edges.
 
-Before merge, run `cargo make fmt` when formatting needs correction, then prefer `cargo make check` plus the focused OpenWiki drift checks and any release-specific dry checks justified by the changed surface. Record unavailable tools and unrun checks explicitly rather than claiming readiness.
+Before you merge, run `cargo make check` and review the diff. Check the affected OpenWiki commands and links. Run release checks when the change affects packaging or publication.
