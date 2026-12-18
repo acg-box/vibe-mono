@@ -5,7 +5,7 @@ description: Explains workspace ownership, runtime and tool boundaries, CLI beha
 tags: [architecture, runtime, typescript, rust]
 verified:
   - by: openwiki/0.10.0
-    at: 2026-12-17T15:59:34.348Z
+    at: 2026-12-18T09:34:44.198Z
 sources:
   - id: openwiki-source-4d1d392666be6dfdd7a91a2e
     resource: repo://.github/workflows/release.yml
@@ -29,7 +29,7 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-b7793decf9d7c9ba48e57e0f
     resource: repo://rust-toolchain.toml
-generated: { by: "codex", at: "2026-12-17T15:59:34.348Z" }
+generated: { by: "codex", at: "2026-12-18T09:34:44.198Z" }
 ---
 
 # Architecture And Runtime
@@ -44,7 +44,7 @@ The repository is intentionally a small monorepo template with lanes for later g
 | `apps/name_placeholder/` | Current Rust binary package and all package-specific metadata |
 | `scripts/` | Repository-maintenance TypeScript programs and their colocated tests |
 | `packages/` | Reusable, language-neutral shared packages; currently only `.gitkeep` |
-| `Cargo.toml` | Explicit Rust members, resolver 3, shared metadata, lints, release profile and dependency versions |
+| `Cargo.toml` | Rust workspace globs, resolver 3, shared metadata, lints, release profile and dependency versions |
 | `Cargo.lock` | Locked dependency graph used by release commands with `--locked` |
 | `rust-toolchain.toml` | Stable toolchain selection with the minimal profile and the Clippy component; nightly rustfmt remains a separately invoked toolchain |
 | `.node-version` and `package.json` | Exact Node.js and npm runtime contract for repository-maintenance scripts and npm operations |
@@ -58,7 +58,7 @@ The repository is intentionally a small monorepo template with lanes for later g
 
 The root is a virtual Cargo workspace, not a package. `apps/name_placeholder/Cargo.toml` inherits common metadata, declares the build script, selects dependencies, and names the package. The accepted workspace-first layout was introduced in commit `4f91ab1`, moving the prior root CLI without changing its runtime behavior and reserving `packages/` for future reuse.
 
-Add each Rust app to `workspace.members` and set `workspace = true` in its `[lints]` table. This keeps a site such as `apps/web/` outside Cargo's manifest search. The app inherits the workspace rules. The Clippy tasks turn warnings into errors for checks and fixes.
+Cargo selects members with `apps/*` and `packages/*`. Each Rust member inherits the root lints with `workspace = true` in its `[lints]` table. If a new directory matches a glob and has no Cargo manifest, exclude it or narrow the glob. Run `cargo metadata --no-deps --format-version 1` to verify membership.
 
 Sources: `Cargo.toml`, `rust-toolchain.toml`, `package.json`, `tsconfig.json`, `apps/name_placeholder/Cargo.toml`, `scripts/list-template-markers.ts`, `packages/.gitkeep`, `Makefile.toml`, `.github/actions/install-mold/action.yml`; historical evidence: commit `4f91ab1`.
 
@@ -68,7 +68,7 @@ Repository-maintenance TypeScript runs directly on Node.js `26.8.1`, as selected
 
 - The repository-local TypeScript compiler runs `tsc --noEmit` and is the authoritative compiler check.
 - The repository-local Oxfmt executable owns formatting for TypeScript and its JSON configuration files.
-- The repository-local Oxlint executable and `oxlint-tsgolint` backend own syntax and type-aware lint. Compiler diagnostics remain separate because Oxlint is not the compiler authority.
+- The local Oxlint and `oxlint-tsgolint` tools apply safe fixes to scripts. The TypeScript compiler checks types separately.
 - Node's built-in test runner executes colocated `*.test.ts` integration tests.
 
 `Makefile.toml` invokes TypeScript, Oxfmt and Oxlint through local `node_modules` paths. The manifests select a single minor series per direct dependency. `npm ci --ignore-scripts` installs the exact development graph in `package-lock.json`. Cargo uses `Cargo.lock` for locked builds. See [Operations](operations.md) for the separate `cargo make check-deps` checks.
@@ -115,7 +115,7 @@ Sources: `apps/name_placeholder/src/main.rs`, `apps/name_placeholder/src/cli.rs`
 
 The `release` profile enables thin LTO. Each release build uses `--release --locked` and writes the target binary under `target/<triple>/release/`. Before packaging, the workflow compares `--version` with the tag version, commit SHA and target. The Linux check also verifies the mold version in the ELF file.
 
-`rust-toolchain.toml` selects stable with the minimal profile and installs only Clippy because the repository lint gate invokes it. Rust formatting remains the explicit `rustup run nightly cargo fmt --all` task, so nightly rustfmt is managed separately. The release workflow uses the pinned toolchain setup action with caching and adds each matrix target before building.
+`rust-toolchain.toml` selects stable with the minimal profile and installs only Clippy because the repository lint gate invokes it. Both `cargo make fmt` and `cargo make check` invoke `rustup run nightly cargo fmt --all`. Manage nightly rustfmt separately. The release workflow uses the pinned toolchain setup action with caching and adds each matrix target before building.
 
 Sources: `apps/name_placeholder/build.rs`, `Cargo.toml`, `rust-toolchain.toml`, `README.md`, `.github/workflows/release.yml`.
 

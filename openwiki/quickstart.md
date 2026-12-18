@@ -22,10 +22,10 @@ sources:
     resource: repo://package.json
   - id: openwiki-source-b7793decf9d7c9ba48e57e0f
     resource: repo://rust-toolchain.toml
-generated: { by: "codex", at: "2026-12-17T15:59:34.348Z" }
+generated: { by: "codex", at: "2026-12-18T09:34:44.198Z" }
 verified:
   - by: openwiki/0.10.0
-    at: 2026-12-17T15:59:34.348Z
+    at: 2026-12-18T09:34:44.198Z
 ---
 
 # Repository Quickstart
@@ -34,7 +34,7 @@ verified:
 
 This is a Rust 2024, workspace-first monorepo **template**, not an adopted product. Its runnable Rust example is still named `name_placeholder`, its private npm tool package is still named `name-placeholder-workspace`, public metadata still says `description_placeholder`, and the README contains unfinished product, dependency, configuration, and platform sections. Treat those values as replacement markers, not product facts.
 
-The root Cargo manifest lists `apps/name_placeholder` explicitly. Add new Rust apps to `workspace.members` and inherit the workspace lints in each member. Other apps can use their own build systems. `packages/` is reserved for shared libraries. `scripts/` contains the tracked template-marker inventory and its integration test.
+The virtual Cargo workspace selects `apps/*` and `packages/*`. The example app inherits the root lint rules. Check the member list with `cargo metadata --no-deps --format-version 1` when you add an app or a package.
 
 Sources: `README.md`, `Cargo.toml`, `rust-toolchain.toml`, `package.json`, `tsconfig.json`, `apps/name_placeholder/Cargo.toml`, `apps/name_placeholder/README.md`, `scripts/list-template-markers.ts`.
 
@@ -70,7 +70,7 @@ Run the repository-defined source-validation aggregate:
 cargo make check
 ```
 
-`cargo make check` runs TypeScript type checking, Clippy, Oxlint, vstyle, nextest and Node tests. Use `cargo make fmt` separately to correct formatting.
+`cargo make check` runs `typecheck`, `lint`, `fmt` and `test` in order. Run `cargo make lint` to apply Clippy, Oxlint and vstyle fixes. Run `cargo make fmt` to format Rust, TOML and TypeScript files. Review the diff before committing.
 
 After a dependency change, run `cargo make check-deps`. This checks unused Rust dependencies, the Cargo policy in `deny.toml` and npm advisories. It needs network access. The same check runs each Monday and before release publication. See [Operations](operations.md#release-pipeline) for the tag checks and the crates.io opt-in.
 
@@ -83,7 +83,7 @@ After a dependency change, run `cargo make check-deps`. This checks unused Rust 
 
 ## Repository Status And Boundaries
 
-- `apps/` owns runnable products; `packages/` owns reusable packages shared by products. A Rust package under `packages/` is **not** a workspace member until root `Cargo.toml` deliberately includes it.
+- Put runnable products in `apps/` and shared packages in `packages/`. Exclude directories without Rust manifests if they match the Cargo globs.
 - `scripts/` owns repository-maintenance TypeScript programs. Root `package.json` and `package-lock.json` own the pinned Node/npm contract plus the local TypeScript, Node type-definition, Oxfmt, Oxlint, and `oxlint-tsgolint` implementations. `tsconfig.json`, `.oxfmtrc.json`, and `.oxlintrc.json` own compiler, formatter, schema, and type-aware lint policy.
 - Root `Cargo.toml` owns membership, shared metadata, profiles, lints and dependency versions. Each app selects its dependencies.
 - `Makefile.toml` defines the local tasks. `.github/workflows/dependencies.yml` checks dependencies. `.github/workflows/release.yml` builds and publishes tagged releases. No tracked workflow runs the full source checks on pull requests, merge queues or branch pushes.
