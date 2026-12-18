@@ -127,10 +127,11 @@ Run the repository source-validation gate:
 cargo make check
 ```
 
-`typecheck` runs TypeScript's `tsc --noEmit`. `lint` runs Clippy for Rust
-static analysis, Oxlint, and vstyle. `test` runs Rust tests with nextest and
-the TypeScript integration tests. `check` combines these three validation
-groups; formatting remains independent and is corrected with `cargo make fmt`.
+`cargo make lint` applies Clippy, Oxlint, and vstyle fixes. `cargo make fmt`
+formats Rust, TOML, and TypeScript. Review the changes before you commit.
+`cargo make check` runs the type checker, applies fixes and formatting, and
+runs the Rust and TypeScript tests. Use `cargo make check-deps` to check
+unused dependencies, Rust advisories and licenses, and the npm lockfile.
 
 ### Architecture
 
