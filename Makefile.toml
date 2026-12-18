@@ -6,7 +6,7 @@ skip_core_tasks      = true
 
 [tasks.check]
 clear        = true
-dependencies = ["typecheck", "lint", "test"]
+dependencies = ["typecheck", "lint", "fmt", "test"]
 
 [tasks.typecheck]
 args    = ["node_modules/typescript/bin/tsc", "--noEmit", "--project", "tsconfig.json"]
@@ -16,15 +16,35 @@ command = "node"
 dependencies = ["lint-rust", "lint-typescript", "lint-vstyle"]
 
 [tasks.lint-rust]
-args    = ["clippy", "--locked", "--all-features", "--all-targets", "--workspace", "--", "-D", "warnings"]
+args = [
+	"clippy",
+	"--fix",
+	"--allow-dirty",
+	"--locked",
+	"--all-features",
+	"--all-targets",
+	"--workspace",
+	"--",
+	"-D",
+	"warnings",
+]
 command = "cargo"
 
 [tasks.lint-typescript]
-args    = ["node_modules/oxlint/bin/oxlint", "scripts"]
+args    = ["node_modules/oxlint/bin/oxlint", "--fix", "scripts"]
 command = "node"
 
 [tasks.lint-vstyle]
-args    = ["--locked", "vstyle", "curate", "--language", "rust", "--workspace", "--all-features", "--strict"]
+args = [
+	"--locked",
+	"vstyle",
+	"tune",
+	"--language",
+	"rust",
+	"--workspace",
+	"--all-features",
+	"--strict",
+]
 command = "cargo"
 
 [tasks.test]
@@ -49,40 +69,14 @@ args    = ["machete"]
 command = "cargo"
 
 [tasks.check-rust-deps]
-args    = ["deny", "--locked", "--all-features", "check"]
+args    = ["deny", "--workspace", "--locked", "--all-features", "check"]
 command = "cargo"
 
 [tasks.check-node-deps]
 args    = ["audit", "--package-lock-only", "--ignore-scripts"]
 command = "npm"
 
-# Fixes
-
-[tasks.lint-fix]
-dependencies = ["lint-fix-rust", "lint-fix-typescript", "lint-fix-vstyle"]
-
-[tasks.lint-fix-rust]
-args = [
-	"clippy",
-	"--fix",
-	"--allow-dirty",
-	"--locked",
-	"--all-features",
-	"--all-targets",
-	"--workspace",
-	"--",
-	"-D",
-	"warnings",
-]
-command = "cargo"
-
-[tasks.lint-fix-typescript]
-args    = ["node_modules/oxlint/bin/oxlint", "--fix", "scripts"]
-command = "node"
-
-[tasks.lint-fix-vstyle]
-args    = ["--locked", "vstyle", "tune", "--language", "rust", "--workspace", "--all-features", "--strict"]
-command = "cargo"
+# Format
 
 [tasks.fmt]
 dependencies = ["fmt-rust", "fmt-toml", "fmt-typescript"]
