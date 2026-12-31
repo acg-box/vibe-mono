@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:48bfbf933bdf6cde13e29f04df912b7a3f1fed22bd91a9c78fff5d83cd5485a8",
+  "pageVersion": "sha256:dfcb68d4f599aef6bd8530ae9992a83ddc91232c45363ed8be351361b2e49649",
   "claims": [
     {
       "id": "claim_27b7a2dbd54e4efebab218e6a1cdcede",
@@ -133,18 +133,38 @@
       "statement": "The GitHub release depends on all builds and dependency checks. Crates.io publication requires explicit opt-in and a successful GitHub release.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/release.yml#L133-L139",
-          "version": "repo-lines-v1:sha256:df659d284228fe7de5bcf1d8324594924bb08e6429f92773243f1f5c0b9b2cb9:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjMyZTI1NGUwMDNkZGIzNjhmNTFhYzc1ODQxNzdiN2FjZGJiZmNhNDNhNzIwYmZlYjJhNjUxZjFlMWM0MGM0NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWJmODI1ZjY0N2E3YTk4NWU5YmZlZTVlZmU5OWE1ZDE4NDFkMDk2ZGQwN2UyZmE5MTIzYTk5MTM2NDRlMTc5NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjY3ODRlZjlkMDIzMjMwNzNjNjIwZmQ5ZmY1YzMzYjAxYjcxYzU0YTUwYjhmNWUwZDMwMWI4YWNmN2YxN2VhZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjBjZjk2ZDFjNmJhNTc5NDUyODRhMGNkYWVmZjYxNWZlMWJmYjIwNWQ2NWNjMWU2YmU3NjE4MDVmMGFmYTU5YSJ9"
+          "resource": "repo://.github/workflows/release.yml#L133-L138",
+          "version": "repo-lines-v1:sha256:9944eea064f3645a94bddb54e905a722a49aa01eadd9a6a8dc1425866093cbaf:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjMyZTI1NGUwMDNkZGIzNjhmNTFhYzc1ODQxNzdiN2FjZGJiZmNhNDNhNzIwYmZlYjJhNjUxZjFlMWM0MGM0NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWQxYWRlZjYzZmE5ODA0ZDBhYjZjZTVkMWE4N2M2Nzk5ZTQ0NTYyMGM3ZWNjM2FmMTk5MTZjNmJlYWZlZWY1MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjY3ODRlZjlkMDIzMjMwNzNjNjIwZmQ5ZmY1YzMzYjAxYjcxYzU0YTUwYjhmNWUwZDMwMWI4YWNmN2YxN2VhZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjBjZjk2ZDFjNmJhNTc5NDUyODRhMGNkYWVmZjYxNWZlMWJmYjIwNWQ2NWNjMWU2YmU3NjE4MDVmMGFmYTU5YSJ9"
         },
         {
-          "resource": "repo://.github/workflows/release.yml#L168-L185",
+          "resource": "repo://.github/workflows/release.yml#L166-L183",
           "version": "repo-lines-v1:sha256:ff4b55d21c38ec5f64c8c0bb76e25112853401a8b8c631c1d5bd2697c5b3554e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5NDYyOWQ2MDAwZjQ2ZDUwN2NhZmU5MGE4YTU0MTk0YTM0MzdmNGQ3ZjdjMTNlYThiODAxZDJlMDQ4ZDIwOTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczMTE4NTZmMWU4MWQzYjY1YjJkYjQxNGQwZjcwYWEzZGNlODdhNjBhYTVjZTM3N2QxM2UzMDVhZGMzYTk4M2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlMGNmOWQ3YmYzNWYyOTRkYTRmOGE0NjYxN2ViOWE1ZTg2YjI1YjcwODljNzIxZjBjYjZmMjA3ZWE3NTg0ZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e20e86e4323c4bbfb419677ec52b9184",
+      "statement": "The release publishes artifacts and generated notes without a Discussions permission or announcement.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/release.yml#L133-L165",
+          "version": "repo-lines-v1:sha256:3973ee8a8ad292f64de87ddcd7dd9c35922aa933ecf4f53eab33217bea62ec8e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzMmUyNTRlMDAzZGRiMzY4ZjUxYWM3NTg0MTc3YjdhY2RiYmZjYTQzYTcyMGJmZWIyYTY1MWYxZTFjNDBjNDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2Nzg0ZWY5ZDAyMzIzMDczYzYyMGZkOWZmNWMzM2IwMWI3MWM1NGE1MGI4ZjVlMGQzMDFiOGFjZjdmMTdlYWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwNTgxMzJlZWJhNzliMzlkNzNkMDA2MWJkZTdlNzM1MTE5NTU2NDVhOTQxYmE3MTVhYjQzNjIzNGE1MWNmM2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4322f21cf3634223a59722c03df4ffa4",
+      "statement": "CodeQL runs on main pushes and a weekly schedule in public repositories.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/codeql.yml#L1-L21",
+          "version": "repo-lines-v1:sha256:d0131f965a69b34ec24402cbe59e01bd9b8b9fd4943859e818dfc8de987d0f7d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0NzZhYzM2NGZiYjU0NmViOWFlMzZmYmRiNTk4MWZjMjg1ZjI3ZDUwNWE1OTE1OTRlMzMwZGQ3YTFiZWU3ZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjMTQyNWM1MjcyYzk4MjQxMDYzZmZlNTJiMTk4MTcyMjdkMGMyYjg0YmYxNjJkMDhmOTdjZmE2YTllOTA2YWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3YTA2NzNjOGIwNWMzNDA4NzVhZmVmNmRhOGZjNjVjNDA3YzQxODgzOTU2NjNiZTg0YjhhYjNjODkwZjljZTgifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.11.0",
-    "at": "2026-12-31T14:35:33.007Z"
+    "at": "2026-12-31T15:27:22.396Z"
   }
 }

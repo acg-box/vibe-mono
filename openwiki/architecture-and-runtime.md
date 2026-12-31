@@ -4,9 +4,11 @@ title: Architecture And Runtime
 description: Explains workspace ownership, runtime and tool boundaries, CLI behavior, and generated state.
 tags: [architecture, runtime, typescript, rust]
 verified:
-  - by: openwiki/0.10.0
-    at: 2026-12-18T09:34:44.198Z
+  - by: openwiki/0.11.0
+    at: 2026-12-31T15:27:22.396Z
 sources:
+  - id: openwiki-source-c711018384fa6940abb97659
+    resource: repo://.github/workflows/codeql.yml
   - id: openwiki-source-4d1d392666be6dfdd7a91a2e
     resource: repo://.github/workflows/release.yml
   - id: openwiki-source-7437def7410a3f1ed2549b16
@@ -29,7 +31,7 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-b7793decf9d7c9ba48e57e0f
     resource: repo://rust-toolchain.toml
-generated: { by: "codex", at: "2026-12-18T09:34:44.198Z" }
+generated: { by: "codex", at: "2026-12-31T15:27:22.396Z" }
 ---
 
 # Architecture And Runtime
@@ -53,7 +55,7 @@ The repository is intentionally a small monorepo template with lanes for later g
 | `.oxfmtrc.json` and `.oxlintrc.json` | TypeScript formatting and type-aware lint policy |
 | `Makefile.toml` | Separate local source checks and network-backed dependency checks |
 | `deny.toml` | Advisory, license, version and source policy for the Cargo graph |
-| `.github/` | CI, release, dependency automation, and reusable composite actions; no CodeQL workflow is currently retained |
+| `.github/` | CodeQL scans, tag releases, dependency checks and reusable composite actions |
 | `openwiki/` | Maintained repository knowledge and agent routing |
 
 The root is a virtual Cargo workspace, not a package. `apps/name_placeholder/Cargo.toml` inherits common metadata, declares the build script, selects dependencies, and names the package. The accepted workspace-first layout was introduced in commit `4f91ab1`, moving the prior root CLI without changing its runtime behavior and reserving `packages/` for future reuse.
@@ -66,7 +68,7 @@ Sources: `Cargo.toml`, `rust-toolchain.toml`, `package.json`, `tsconfig.json`, `
 
 Repository-maintenance TypeScript runs directly on Node.js `26.8.1`, as selected by `.node-version`. `package.json` repeats that exact Node.js contract and pins npm `11.19.0`. Node erases supported TypeScript syntax at runtime, but it does not read `tsconfig.json` or perform type checking.
 
-- The repository-local TypeScript compiler runs `tsc --noEmit` and is the authoritative compiler check.
+- The repository-local TypeScript compiler (currently `7.1.2`) runs `tsc --noEmit` and is the authoritative compiler check.
 - The repository-local Oxfmt executable owns formatting for TypeScript and its JSON configuration files.
 - The local Oxlint and `oxlint-tsgolint` tools apply safe fixes to scripts. The TypeScript compiler checks types separately.
 - Node's built-in test runner executes colocated `*.test.ts` integration tests.
