@@ -6,7 +6,7 @@ multiple-versions = "warn"
 wildcards         = "deny"
 
 [licenses]
-allow = ["Apache-2.0", "GPL-3.0-only", "MIT", "MPL-2.0", "Unicode-3.0"]
+allow = ["Apache-2.0", "GPL-3.0-or-later", "MIT", "MPL-2.0", "Unicode-3.0"]
 
 [sources]
 unknown-git      = "deny"
