@@ -1,155 +1,107 @@
 <div align="center">
 
-# name_placeholder
+# Vibe Mono
 
-description_placeholder
+A Rust CLI template with local checks and release builds for macOS, Linux and Windows.
 
-[![License](https://img.shields.io/badge/License-GPLv3%20only-blue.svg)](https://spdx.org/licenses/GPL-3.0-only.html)
-[![Docs](https://img.shields.io/docsrs/name_placeholder)](https://docs.rs/name_placeholder)
-[![Release](https://github.com/hack-ink/name_placeholder/actions/workflows/release.yml/badge.svg)](https://github.com/hack-ink/name_placeholder/actions/workflows/release.yml)
-[![GitHub tag (latest by date)](https://img.shields.io/github/v/tag/hack-ink/name_placeholder)](https://github.com/hack-ink/name_placeholder/tags)
-[![GitHub last commit](https://img.shields.io/github/last-commit/hack-ink/name_placeholder?color=red&style=plastic)](https://github.com/hack-ink/name_placeholder)
+[![License](https://img.shields.io/badge/License-GPLv3%20or%20later-blue.svg)](LICENSE)
+[![Rust](https://img.shields.io/badge/Rust-stable-orange.svg)](rust-toolchain.toml)
+[![Docs](https://img.shields.io/badge/Docs-OpenWiki-blue.svg)](openwiki/quickstart.md)
+[![Release](https://img.shields.io/badge/Release-version%20tag-238636.svg)](.github/workflows/release.yml)
+
+**[Use this template](https://github.com/acg-box/vibe-mono/generate)** · [Quick start](#quick-start) · [Development](#development)
 
 </div>
 
-## Feature Highlights
+<a id="usage"></a>
+<a id="installation"></a>
+<a id="build-from-source"></a>
 
-### TODO
+## Quick Start
 
-TODO
-
-## Status
-
-TODO
-
-## Workspace Posture
-
-- `apps/name_placeholder/` owns the default Rust CLI application package.
-- `scripts/` owns repository-maintenance TypeScript programs that run directly on
-  the pinned Node.js runtime.
-- `packages/` is reserved for reusable shared packages across Rust,
-  JavaScript/TypeScript, Python, Swift, or other language toolchains.
-- The root `Cargo.toml` is a Rust workspace manifest and owns shared metadata,
-  profiles, and dependency versions.
-- The root `package.json`, `package-lock.json`, and `tsconfig.json` own the
-  TypeScript script toolchain and its exact development dependencies.
-- `openwiki/` is the authoritative repository knowledge and agent-routing surface.
-
-## Usage
-
-### Installation
-
-#### Build from Source
+Create a repository from the template and clone it. With stable Rust available,
+run the sample test from the repository root.
 
 ```sh
-# Clone the repository.
-git clone https://github.com/hack-ink/name_placeholder
-cd name_placeholder
-
-# To install rustup on macOS and Unix without selecting a global default
-# toolchain, run the following command. This repository's rust-toolchain.toml
-# selects stable with the minimal profile for ordinary Rust commands.
-#
-# On Windows, download rustup-init.exe from `https://rustup.rs` and run it with
-# `--default-toolchain none`; rust-toolchain.toml still selects stable minimal.
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- --default-toolchain none
-
-# Install the necessary dependencies. (Unix only)
-# Using Ubuntu as an example, this really depends on your distribution.
-sudo apt-get update
-sudo apt-get install <DEPENDENCIES>
-
-# Build the default Rust app, and the binary will be available at `target/release/name_placeholder`.
-cargo build --release -p name_placeholder --locked
-
-# Install the default Rust app from the workspace.
-cargo install --path apps/name_placeholder --locked --force
-
-# If you are a macOS user and want to have a `name_placeholder.app`, run the following command.
-# Install `cargo-bundle` to pack the binary into an app.
-cargo install cargo-bundle
-# Pack the app, and the it will be available at `target/release/bundle/osx/name_placeholder.app`.
-cd apps/name_placeholder
-cargo bundle --release
+cargo test --locked
 ```
 
-#### Download Pre-built Binary
+The test checks the default message of the sample CLI.
+You only need Node.js when you work on the repository tools.
 
-- **macOS**
-    - Download the latest pre-built binary from [GitHub Releases](https://github.com/hack-ink/name_placeholder/releases/latest).
-- **Windows**
-    - TODO
-- **Unix**
-    - TODO
+## Customize the Template
 
-### Configuration
-
-#### TODO
-
-TODO
-
-### Interaction
-
-TODO
-
-### Update
-
-TODO
-
-## Development
-
-`rust-toolchain.toml` selects the stable toolchain with the minimal profile and
-installs Clippy for the repository lint gate. Rust formatting remains a separate
-nightly rustfmt invocation through `rustup run nightly`.
-
-Install the exact TypeScript development graph without running package lifecycle
-scripts:
+Use the Node.js version in [`.node-version`](.node-version) and the npm version in
+[`package.json`](package.json). Run the following commands with `cargo-make` available.
 
 ```sh
 npm ci --ignore-scripts
-```
-
-List tracked template markers before adopting the template:
-
-```sh
 cargo make list-template-markers
 ```
 
-Correct repository formatting when needed:
+The second command lists matches in tracked files. Use the list to review each change.
 
-```sh
-cargo make fmt
-```
+1. Rename the sample directory under [`apps/`](apps/) and its Cargo package.
+   Update the executable name in the [release workflow](.github/workflows/release.yml).
+2. Set the project description, authors, homepage and repository in [`Cargo.toml`](Cargo.toml).
+   Set the npm workspace name in `package.json`. Review the app data directory in `src/main.rs`
+   inside the renamed package.
+3. Replace this introduction and setup guide with your product name, a first
+   example and the result users should see. Keep links that work for your project.
+4. Check the license for your project. Keep the grant, badges and package metadata
+   consistent. Preserve licenses for third-party material.
+5. Refresh the lockfiles with Cargo and npm. Update generated documentation
+   through OpenWiki. Review the remaining matches and run the local checks.
 
-Run the repository source-validation gate:
+See the [template adoption guide](openwiki/template-adoption.md) for details.
 
-```sh
-cargo make check
-```
+## Development
 
-`cargo make lint` applies Clippy, Oxlint, and vstyle fixes. `cargo make fmt`
-formats Rust, TOML, and TypeScript. Review the changes before you commit.
-`cargo make check` runs the type checker, applies fixes and formatting, and
-runs the Rust and TypeScript tests. Use `cargo make check-deps` to check
-unused dependencies, Rust advisories and licenses, and the npm lockfile.
+<a id="workspace-posture"></a>
+<a id="architecture"></a>
 
-### Release
+### Project Layout
 
-Push a new `vX.Y.Z` tag for the workspace version. The release workflow
-checks dependencies, runs tests and verifies the CLI version and commit
-on each target. It publishes three archives and their SHA-256 checksums.
-Only public repositories with `PUBLISH_TO_CRATES_IO` set to `true` also
-publish the crate. Keep routine checks local.
+| Path | Purpose |
+| --- | --- |
+| [`apps/`](apps/) | Runnable products, including the sample CLI |
+| [`packages/`](packages/) | Libraries shared by multiple products |
+| [`scripts/`](scripts/) | TypeScript tools for repository maintenance |
+| [`openwiki/`](openwiki/quickstart.md) | Architecture, setup and operations |
 
-### Architecture
+### Local Checks
 
-This template starts as a workspace-first monorepo:
+The [task definitions](Makefile.toml) use stable Rust for builds and tests.
+Only Rust formatting uses nightly. See the [tooling guide](openwiki/operations.md)
+for prerequisites.
 
-- runnable products belong under `apps/`
-- repository-maintenance programs belong under `scripts/`
-- reusable packages belong under `packages/`
-- repository-native checks are exposed through `Makefile.toml`
-- durable architecture, runbook, and routing notes belong under `openwiki/`
+| Command | What it does |
+| --- | --- |
+| `cargo make check` | Check types, apply fixes, format files and run tests |
+| `cargo make lint` | Apply fixes with Clippy, Oxlint and vstyle |
+| `cargo make fmt` | Format Rust, TOML and TypeScript |
+| `cargo make test` | Run the Rust and TypeScript tests |
+| `cargo make check-deps` | Check unused dependencies, advisories, licenses and the npm lockfile |
+
+Review the diff after `check`, `lint` or `fmt`. Each can change files.
+
+<a id="release"></a>
+
+### Releases
+
+A new `vX.Y.Z` tag starts the [release workflow](.github/workflows/release.yml).
+It checks dependencies, runs tests and verifies the CLI version and commit.
+It publishes three archives and their SHA-256 checksums on GitHub.
+Publishing to crates.io also requires a public repository and
+`PUBLISH_TO_CRATES_IO=true`.
+
+<a id="appreciation"></a>
+<a id="additional-acknowledgements"></a>
+
+## Acknowledgements
+
+[Clap](https://github.com/clap-rs/clap) parses the sample CLI arguments.
+[Tracing](https://github.com/tokio-rs/tracing) records application events.
 
 ## Support Me
 
@@ -170,22 +122,12 @@ Your support is greatly appreciated and motivates me to keep improving this proj
 
 Thank you for your support!
 
-## Appreciation
-
-We would like to extend our heartfelt gratitude to the following projects and contributors:
-
-- The Rust community for their continuous support and development of the Rust ecosystem.
-
-## Additional Acknowledgements
-
-- TODO
-
 ---
 
 <div align="right">
 
 ### License
 
-<sup>Licensed under [GPL-3.0-only](LICENSE).</sup>
+<sup>Licensed under [GPL-3.0-or-later](LICENSE).</sup>
 
 </div>
