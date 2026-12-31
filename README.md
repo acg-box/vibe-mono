@@ -133,6 +133,14 @@ formats Rust, TOML, and TypeScript. Review the changes before you commit.
 runs the Rust and TypeScript tests. Use `cargo make check-deps` to check
 unused dependencies, Rust advisories and licenses, and the npm lockfile.
 
+### Release
+
+Push a new `vX.Y.Z` tag for the workspace version. The release workflow
+checks dependencies, runs tests and verifies the CLI version and commit
+on each target. It publishes three archives and their SHA-256 checksums.
+Only public repositories with `PUBLISH_TO_CRATES_IO` set to `true` also
+publish the crate. Keep routine checks local.
+
 ### Architecture
 
 This template starts as a workspace-first monorepo:

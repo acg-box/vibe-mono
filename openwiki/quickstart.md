@@ -4,12 +4,8 @@ title: Repository Quickstart
 description: Routes contributors through repository ownership, prerequisites, common commands, and deeper OpenWiki pages.
 tags: [quickstart, repository, validation, routing]
 sources:
-  - id: openwiki-source-221fbcadfaee50736b8d2109
-    resource: repo://.github/workflows/dependencies.yml
   - id: openwiki-source-4d1d392666be6dfdd7a91a2e
     resource: repo://.github/workflows/release.yml
-  - id: openwiki-source-7437def7410a3f1ed2549b16
-    resource: repo://.node-version
   - id: openwiki-source-27406d23c7732a24a700fbf9
     resource: repo://apps/name_placeholder/Cargo.toml
   - id: openwiki-source-651d1fb6c9e49916a916ab51
@@ -22,10 +18,10 @@ sources:
     resource: repo://package.json
   - id: openwiki-source-b7793decf9d7c9ba48e57e0f
     resource: repo://rust-toolchain.toml
-generated: { by: "codex", at: "2026-12-18T09:34:44.198Z" }
+generated: { by: "codex", at: "2026-12-31T16:41:20.098Z" }
 verified:
-  - by: openwiki/0.10.0
-    at: 2026-12-18T09:34:44.198Z
+  - by: openwiki/0.11.0
+    at: 2026-12-31T16:41:20.098Z
 ---
 
 # Repository Quickstart
@@ -72,7 +68,7 @@ cargo make check
 
 `cargo make check` runs `typecheck`, `lint`, `fmt` and `test` in order. Run `cargo make lint` to apply Clippy, Oxlint and vstyle fixes. Run `cargo make fmt` to format Rust, TOML and TypeScript files. Review the diff before committing.
 
-After a dependency change, run `cargo make check-deps`. This checks unused Rust dependencies, the Cargo policy in `deny.toml` and npm advisories. It needs network access. The same check runs each Monday and before release publication. See [Operations](operations.md#release-pipeline) for the tag checks and the crates.io opt-in.
+After a dependency change, run `cargo make check-deps`. This checks unused Rust dependencies, the Cargo policy in `deny.toml` and npm advisories. It needs network access. The release workflow runs the same check before building. See [Operations](operations.md#release-pipeline) for the tag checks and the crates.io opt-in.
 
 ## Wiki Map
 
@@ -86,7 +82,7 @@ After a dependency change, run `cargo make check-deps`. This checks unused Rust 
 - Put runnable products in `apps/` and shared packages in `packages/`. Exclude directories without Rust manifests if they match the Cargo globs.
 - `scripts/` owns repository-maintenance TypeScript programs. Root `package.json` and `package-lock.json` own the pinned Node/npm contract plus the local TypeScript, Node type-definition, Oxfmt, Oxlint, and `oxlint-tsgolint` implementations. `tsconfig.json`, `.oxfmtrc.json`, and `.oxlintrc.json` own compiler, formatter, schema, and type-aware lint policy.
 - Root `Cargo.toml` owns membership, shared metadata, profiles, lints and dependency versions. Each app selects its dependencies.
-- `Makefile.toml` defines the local tasks. `.github/workflows/dependencies.yml` checks dependencies. `.github/workflows/release.yml` builds and publishes tagged releases. No tracked workflow runs the full source checks on pull requests, merge queues or branch pushes.
+- `Makefile.toml` defines the local tasks. `.github/workflows/release.yml` checks dependencies, runs tests, builds and publishes tagged releases. No tracked workflow runs the full source checks on pull requests, merge queues or branch pushes.
 - `openwiki/` is the sole maintained repository knowledge surface. Do not create a competing `docs/` or wiki root.
 
 ## Before Changing Anything

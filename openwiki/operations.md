@@ -4,16 +4,10 @@ title: Operations And Validation
 description: Defines local validation, build, release, dependency, and failure-handling operations.
 tags: [operations, validation, release, dependencies]
 sources:
-  - id: openwiki-source-c711018384fa6940abb97659
-    resource: repo://.github/workflows/codeql.yml
-  - id: openwiki-source-221fbcadfaee50736b8d2109
-    resource: repo://.github/workflows/dependencies.yml
   - id: openwiki-source-4d1d392666be6dfdd7a91a2e
     resource: repo://.github/workflows/release.yml
   - id: openwiki-source-7437def7410a3f1ed2549b16
     resource: repo://.node-version
-  - id: openwiki-source-845ef3fba7d5519c73daee5e
-    resource: repo://deny.toml
   - id: openwiki-source-c8b1a2a9f2113ec43d4066da
     resource: repo://Makefile.toml
   - id: openwiki-source-5093b074f16e0b77479219b2
@@ -24,10 +18,10 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-b7793decf9d7c9ba48e57e0f
     resource: repo://rust-toolchain.toml
-generated: { by: "codex", at: "2026-12-31T15:27:22.396Z" }
+generated: { by: "codex", at: "2026-12-31T16:41:20.098Z" }
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-31T15:27:22.396Z
+    at: 2026-12-31T16:41:20.098Z
 ---
 
 # Operations And Validation
@@ -128,7 +122,7 @@ Sources: `README.md`, `Cargo.toml`, `.github/workflows/release.yml`.
 
 ## Local Validation Policy
 
-Run `cargo make check` locally for source validation. Pull requests do not trigger GitHub Actions checks. In public repositories, `.github/workflows/codeql.yml` scans the code after pushes to `main` and once a week.
+Run `cargo make check` locally for source validation. Pull requests do not trigger GitHub Actions checks.
 
 ## Dependency Checks
 
@@ -136,17 +130,17 @@ Run `cargo make check-deps` after a dependency change. The command needs network
 
 `deny.toml` rejects yanked crates, wildcard dependencies and unknown registries or Git sources. It lists permitted licenses and reports duplicate versions as warnings. Review the dependency path before updating the lockfile. The npm audit includes development tools.
 
-The read-only workflow in `.github/workflows/dependencies.yml` runs at 05:17 UTC each Monday and when the release workflow calls it. Review the resolved versions in both lockfiles. Keep external actions pinned to verified commits.
+The release workflow runs the same checks before building. Review the resolved versions in both lockfiles. Keep external actions pinned to verified commits.
 
 ## Release Pipeline
 
 A tag in the form `v<major>.<minor>.<patch>` starts the release workflow.
 
-1. Run the dependency workflow and the three native builds. Each build selects its Rust target, removes the cached app output and builds `name_placeholder` with `--release --locked`. Apple arm64 and Windows x86_64 MSVC use the platform linker. Linux x86_64 GNU uses the verified mold archive. Keep its version and checksum together.
+1. Check dependencies and run Rust and TypeScript tests before the three native builds. Each build selects its Rust target, removes the cached app output and builds `name_placeholder` with `--release --locked`. Apple arm64 and Windows x86_64 MSVC use the platform linker. Linux x86_64 GNU uses the verified mold archive. Keep its version and checksum together.
 2. Compare the package name, version without the tag's `v` prefix, commit SHA and target with the binary's `--version` output. On Linux, also verify the mold version in the ELF `.comment` section.
 3. Upload the two ZIP files and the Linux tarball without another archive layer. GitHub keeps these build artifacts for one day.
-4. After all builds and dependency checks pass, verify the downloaded digests, names, count and archive integrity. Only the release job can write repository contents. It publishes the three files with generated notes. It does not create a discussion.
-5. For crates.io publication, set the repository variable `PUBLISH_TO_CRATES_IO` to `true` and configure the `CARGO_REGISTRY_TOKEN` secret. The job runs only after the GitHub release succeeds. Only the `cargo publish` step receives the token. If this step fails, check the registry and the existing GitHub release before retrying.
+4. After all builds and dependency checks pass, verify the downloaded digests, names, count and archive integrity. Only the release job can write repository contents. It publishes the three archives with `SHA256SUMS` and generated notes. It does not create a discussion.
+5. For crates.io publication from a public repository, set the repository variable `PUBLISH_TO_CRATES_IO` to `true` and configure the `CARGO_REGISTRY_TOKEN` secret. The job runs only after the GitHub release succeeds. Only the `cargo publish` step receives the token. If this step fails, check the registry and the existing GitHub release before retrying.
 
 The workflow file defines the current publication order. For identity changes, keep package names, archive paths and the CLI version text consistent across the manifest, build and release checks.
 

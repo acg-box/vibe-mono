@@ -5,10 +5,8 @@ description: Explains workspace ownership, runtime and tool boundaries, CLI beha
 tags: [architecture, runtime, typescript, rust]
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-31T15:27:22.396Z
+    at: 2026-12-31T16:41:20.098Z
 sources:
-  - id: openwiki-source-c711018384fa6940abb97659
-    resource: repo://.github/workflows/codeql.yml
   - id: openwiki-source-4d1d392666be6dfdd7a91a2e
     resource: repo://.github/workflows/release.yml
   - id: openwiki-source-7437def7410a3f1ed2549b16
@@ -31,7 +29,7 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-b7793decf9d7c9ba48e57e0f
     resource: repo://rust-toolchain.toml
-generated: { by: "codex", at: "2026-12-31T15:27:22.396Z" }
+generated: { by: "codex", at: "2026-12-31T16:41:20.098Z" }
 ---
 
 # Architecture And Runtime
@@ -55,7 +53,7 @@ The repository is intentionally a small monorepo template with lanes for later g
 | `.oxfmtrc.json` and `.oxlintrc.json` | TypeScript formatting and type-aware lint policy |
 | `Makefile.toml` | Separate local source checks and network-backed dependency checks |
 | `deny.toml` | Advisory, license, version and source policy for the Cargo graph |
-| `.github/` | CodeQL scans, tag releases, dependency checks and reusable composite actions |
+| `.github/` | Tag releases with dependency checks, tests and reusable composite actions |
 | `openwiki/` | Maintained repository knowledge and agent routing |
 
 The root is a virtual Cargo workspace, not a package. `apps/name_placeholder/Cargo.toml` inherits common metadata, declares the build script, selects dependencies, and names the package. The accepted workspace-first layout was introduced in commit `4f91ab1`, moving the prior root CLI without changing its runtime behavior and reserving `packages/` for future reuse.
