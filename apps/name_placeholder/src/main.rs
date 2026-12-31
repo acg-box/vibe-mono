@@ -20,7 +20,7 @@ use crate::{
 fn main() -> Result<()> {
 	color_eyre::install()?;
 
-	let project_dirs = ProjectDirs::from("", "hack.ink", "name_placeholder")
+	let project_dirs = ProjectDirs::from("", "acg.box", "name_placeholder")
 		.ok_or_else(|| eyre::eyre!("Failed to resolve project directories."))?;
 	let app_root = project_dirs.data_dir();
 	let (non_blocking, _guard) = tracing_appender::non_blocking(

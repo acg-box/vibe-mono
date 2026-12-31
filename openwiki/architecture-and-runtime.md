@@ -5,7 +5,7 @@ description: Explains workspace ownership, runtime and tool boundaries, CLI beha
 tags: [architecture, runtime, typescript, rust]
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-31T16:41:20.098Z
+    at: 2026-12-31T19:07:37.745Z
 sources:
   - id: openwiki-source-4d1d392666be6dfdd7a91a2e
     resource: repo://.github/workflows/release.yml
@@ -29,7 +29,7 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-b7793decf9d7c9ba48e57e0f
     resource: repo://rust-toolchain.toml
-generated: { by: "codex", at: "2026-12-31T16:41:20.098Z" }
+generated: { by: "codex", at: "2026-12-31T19:07:37.745Z" }
 ---
 
 # Architecture And Runtime
@@ -43,7 +43,7 @@ The repository is intentionally a small monorepo template with lanes for later g
 | `apps/` | Runnable applications, services, sites, and binaries |
 | `apps/name_placeholder/` | Current Rust binary package and all package-specific metadata |
 | `scripts/` | Repository-maintenance TypeScript programs and their colocated tests |
-| `packages/` | Reusable, language-neutral shared packages; currently only `.gitkeep` |
+| `packages/` | Create this directory and add the member glob with the first shared library |
 | `Cargo.toml` | Rust workspace globs, resolver 3, shared metadata, lints, release profile and dependency versions |
 | `Cargo.lock` | Locked dependency graph used by release commands with `--locked` |
 | `rust-toolchain.toml` | Stable toolchain selection with the minimal profile and the Clippy component; nightly rustfmt remains a separately invoked toolchain |
@@ -58,13 +58,13 @@ The repository is intentionally a small monorepo template with lanes for later g
 
 The root is a virtual Cargo workspace, not a package. `apps/name_placeholder/Cargo.toml` inherits common metadata, declares the build script, selects dependencies, and names the package. The accepted workspace-first layout was introduced in commit `4f91ab1`, moving the prior root CLI without changing its runtime behavior and reserving `packages/` for future reuse.
 
-Cargo selects members with `apps/*` and `packages/*`. Each Rust member inherits the root lints with `workspace = true` in its `[lints]` table. If a new directory matches a glob and has no Cargo manifest, exclude it or narrow the glob. Run `cargo metadata --no-deps --format-version 1` to verify membership.
+Cargo selects members with `apps/*`. Add `packages/*` with the first library. Each Rust member inherits the root lints with `workspace = true` in its `[lints]` table. If a new directory matches a glob and has no Cargo manifest, exclude it or narrow the glob. Run `cargo metadata --no-deps --format-version 1` to verify membership.
 
-Sources: `Cargo.toml`, `rust-toolchain.toml`, `package.json`, `tsconfig.json`, `apps/name_placeholder/Cargo.toml`, `scripts/list-template-markers.ts`, `packages/.gitkeep`, `Makefile.toml`, `.github/actions/install-mold/action.yml`; historical evidence: commit `4f91ab1`.
+Sources: `Cargo.toml`, `rust-toolchain.toml`, `package.json`, `tsconfig.json`, `apps/name_placeholder/Cargo.toml`, `scripts/list-template-markers.ts`, `Makefile.toml`, `.github/actions/install-mold/action.yml`; historical evidence: commit `4f91ab1`.
 
 ## TypeScript Script Runtime
 
-Repository-maintenance TypeScript runs directly on Node.js `26.8.1`, as selected by `.node-version`. `package.json` repeats that exact Node.js contract and pins npm `11.19.0`. Node erases supported TypeScript syntax at runtime, but it does not read `tsconfig.json` or perform type checking.
+Repository-maintenance TypeScript runs directly on Node.js `26.13.1`, as selected by `.node-version`. `package.json` repeats that exact Node.js contract and pins npm `12.2.3`. Node erases supported TypeScript syntax at runtime, but it does not read `tsconfig.json` or perform type checking.
 
 - The repository-local TypeScript compiler (currently `7.1.2`) runs `tsc --noEmit` and is the authoritative compiler check.
 - The repository-local Oxfmt executable owns formatting for TypeScript and its JSON configuration files.
@@ -98,7 +98,7 @@ Sources: `apps/name_placeholder/src/cli.rs`, `apps/name_placeholder/Cargo.toml`.
 `apps/name_placeholder/src/main.rs` executes this sequence:
 
 1. Install `color-eyre`; installation failure returns an error.
-2. Resolve platform application data via `ProjectDirs::from("", "hack.ink", "name_placeholder")`; inability to resolve directories returns `Failed to resolve project directories.`
+2. Resolve platform application data via `ProjectDirs::from("", "acg.box", "name_placeholder")`; inability to resolve directories returns `Failed to resolve project directories.`
 3. Build a non-blocking file appender in that data directory. Logs rotate weekly, use the suffix `log`, and retain at most three files. Appender construction errors abort startup through `?`.
 4. Read the tracing filter from the default environment (`RUST_LOG`); an absent **or invalid** value falls back to `info`.
 5. Initialize non-ANSI tracing to the file writer. The guard remains alive through CLI execution so buffered logs can flush.

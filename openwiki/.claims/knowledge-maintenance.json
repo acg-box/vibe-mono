@@ -1,25 +1,25 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:31d48c65b5b95c2a2b457dcef171c0b417ff8cb752b0e142801f349559b27a82",
+  "pageVersion": "sha256:ae8ab81865d683beb12c46357c33329b515934c7eb876c458639001d32260778",
   "claims": [
     {
       "id": "claim_b146ade6e29643dd87527fce75f03081",
       "statement": "The check task runs the TypeScript compiler, applies lint fixes and formatting, and runs the Rust and TypeScript tests. Dependency checks run separately.",
       "evidence": [
         {
-          "resource": "repo://Makefile.toml#L18-L60",
+          "resource": "repo://Makefile.toml#L21-L63",
           "version": "repo-lines-v1:sha256:8f756ded0ad807ed467824cf36d5d76085b0f93ed18b311d88cf3ebb5894737a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyZDc5MDRlZjU0MjY3ZWNlMDg4OTViMTFjOWM3ODI2NWM3YTNlYmQ5M2E5M2ZkOGZlOTI3YzNmNDY5ZDY1Y2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmN2UzM2NhNmVhYjE5ZTBmYzA2ZGQxZDBkZTU0OGI1ZjJiYzJmNGQxMTQzMzQxNTVhNGI5ZjNjODA2MDAyM2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5MGMwMWY2MTIyZDlhNzg1ODRiMDVmMmFlOTk1YWUzNWI5N2MzMDQ4ZjU1OWE2NTY1NzI3N2YyMmNiZDQ1MTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyNzY3YjkzYjA1MWVkYWU4ODY3MTJlZDkxNmI2OTQzZGVhNDBiNmE0MzRiMTUxNzM5NThmMWU3NjlmOTE0ZjMifQ"
         },
         {
-          "resource": "repo://Makefile.toml#L64-L65",
+          "resource": "repo://Makefile.toml#L67-L68",
           "version": "repo-lines-v1:sha256:532a5b1a01ac2c8303756afb4d128bfc3d153e9919bd90932395b8107476be97:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDczZmNhNDZkOGU0ZWNjZDY1ZGYyOGM2ZjY1YTAzMWZiZGQxMDUyZjhmM2U5NWEwMzM1ZmM1MzExNTJmNjJmMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODk3MWZhYWY5NDI1NmE1ZDQ3ODQxM2Y2YTc5ZDgxOTEzMDJkMGFhMmIyMTVlY2YwOGEzN2FjYjY5MWMxZTVmMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzI3NjdiOTNiMDUxZWRhZTg4NjcxMmVkOTE2YjY5NDNkZWE0MGI2YTQzNGIxNTE3Mzk1OGYxZTc2OWY5MTRmMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDE1NDBhOTEyODg3N2M3NGU0N2MxY2QxMjZmNDJhZTQ4OTU0NDYzM2QyNjY4MGIzNWM4ZmI1ZmQyYzE5OWZiNyJ9"
         },
         {
-          "resource": "repo://Makefile.toml#L7-L16",
-          "version": "repo-lines-v1:sha256:940341a33dd65b93b9b9d9011aa70652a951f2d8ad15b81ca10d0b6797d22f3c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwNzBkOTYzZmQyYmQyYzNmMzExYTU0YTZmMDVkZTFlYmVlNmQwNmYxY2Y2MTY2NzA4Mzc1YzRjZGI1NjdmZGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiM2RiMWZjMzljOTAzOGMwNTE2NDMwNTczZTkxZWRhMjNhNjA3ZGZmZDk1YzlkOTc5YWQwMGViYmM2ZjQyOTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiYmExMGFhNDkzODRkYjZlNmUwMmU3NzIyM2Y1M2UwZTAyMzZjYzNiZjc3MmY2MGNmMTcyZDY1YzIwYWRkNjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmZWYwYmY0NzRlMTM0NDlhOGQzNjJmM2QxMmM1OWUwODRmMTQxMGY5MmNiYzQ2NzEyN2U2OWY0Y2NjZWNkNTUifQ"
+          "resource": "repo://Makefile.toml#L7-L19",
+          "version": "repo-lines-v1:sha256:204a16b7e0183b0a415da480b64d4219c3dcfd6106fedde874234b45dc555705:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwNzBkOTYzZmQyYmQyYzNmMzExYTU0YTZmMDVkZTFlYmVlNmQwNmYxY2Y2MTY2NzA4Mzc1YzRjZGI1NjdmZGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiM2RiMWZjMzljOTAzOGMwNTE2NDMwNTczZTkxZWRhMjNhNjA3ZGZmZDk1YzlkOTc5YWQwMGViYmM2ZjQyOTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiYmExMGFhNDkzODRkYjZlNmUwMmU3NzIyM2Y1M2UwZTAyMzZjYzNiZjc3MmY2MGNmMTcyZDY1YzIwYWRkNjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmZWYwYmY0NzRlMTM0NDlhOGQzNjJmM2QxMmM1OWUwODRmMTQxMGY5MmNiYzQ2NzEyN2U2OWY0Y2NjZWNkNTUifQ"
         },
         {
-          "resource": "repo://Makefile.toml#L81-L82",
+          "resource": "repo://Makefile.toml#L84-L85",
           "version": "repo-lines-v1:sha256:6661a4b1ca718dee8ae3c3fabe8c6094d053fab250de2b05a6b9a72bf9e2f932:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBjY2NjM2JmZGE5NTQ4ZTUzMTdiNzViZmFkYTM3YjkyNjEyMTcwY2NkNDlkY2ExMWFlYzMzY2QxMmQyNWIyZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDJhMGUwZmZjYjQyMGZmNjNlYmY0ZTJlNTBiM2MzOTA0MjhmOTUyMzBhYTFmZjQyMzkwOTY4NGE0NGZkYjBjOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTM3OWU2ZTFkMTgwM2MyZDBkZTBmODkyN2I5YjExNzU5ZDlkYmIxNDhiNDAxZTM4ZGQ3ODUzYjg0OWJmNWYxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTRlZjZlMWM1MzEyYzgyNjMyYjYzYjE0MzE5MzBiNDk4YTNkNzhiNjBmMjBhNDlhYjllMWY5NmIxNWQxOGIwYSJ9"
         }
       ]
@@ -29,7 +29,7 @@
       "statement": "The standard release profile enables thin LTO. The stable minimal toolchain includes Clippy. The matrix build supplies the target to the Rust setup action.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/release.yml#L80-L82",
+          "resource": "repo://.github/workflows/release.yml#L83-L85",
           "version": "repo-lines-v1:sha256:23ad81b49e6bd849f5df7ae405120d51d850536854826d01be36e47ef1fd8e53:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjE2MTNkNjhjMGViZTNkNTFkMzlkMzhjZDNmMjhlOTY3MzM0NmJiMDE5OGMwNTA3YmFjMjYzNGUyY2EwYTQ3ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODVhZWQ0NzhlZDM4NjZlOTVhZDI0ZjEzMmUzNjJjMDU1ODhlYzRlZTIyMTgwODU1M2M1MzU0ZGUzOTM3Yjk3NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTc3ZmNlZDEyOWZmZWE1YTQ5ZGQ3MWY2NWNmOGUyZjYyMmVhYzUyZmY4NmMxNjkwZmViOGY0YmJiNzEwZWU4YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTc2NDFkN2FiMDRmNmQxMGQ4ZGZlOThjOTUwMGI2ODU1MzIzNGE5MjUyM2Q4NWJlNmI3NzQzNTQwZjhhZjliZCJ9"
         },
         {
@@ -47,32 +47,32 @@
       "statement": "The release workflow builds the three configured platform targets with --release and --locked, verifies binary identity, and packages binaries from target/<triple>/release paths.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/release.yml#L51-L156",
+          "resource": "repo://.github/workflows/release.yml#L54-L159",
           "version": "repo-lines-v1:sha256:5ec72de05857886ade026ca2041407c2dbd3ee73bcb306ec21589aafa9828ca0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI3ZWUzYzYwZGIyNTNjYmNlYTcyNGFhZGQ5MThlYjk0NjY0ZjdjNjdlNzg0Zjc5NmY3ODRjZjEwMjIwN2QyNmJlIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI3ZmExNmRmOTY3YTdiZWRhYTU2NmYwZTdhMGNhMTkyM2U4MGJhZDUzZTI3MTUxMWE2ODRiZjc1NGQ2MDQ0NWQwIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIwMTFmNTM4MjFkYjhlODI0MzBiNGZkODhjODhjYWNiYmUzNzMzNDYzNmVhZjM4MjI1M2ZmMWZhNGU3OGUxYWYwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIxNThjZWIyYmQyMzk2NmU3MDEwZTUyZDZiZjgwMDk1MzM1ODMyZTE0N2RjOTk4NjY4YzRhZmMwNDZmMDExNmM5In0"
         }
       ]
     },
     {
       "id": "claim_7fb3e1e26611475a996e765cec958830",
-      "statement": "The exact Node.js 26.8.1 and npm 11.19.0 runtime pins bootstrap a lockfile-owned project graph whose TypeScript, Oxfmt, Oxlint, and oxlint-tsgolint implementations are invoked through local node_modules paths.",
+      "statement": "The exact Node.js 26.13.1 and npm 12.2.3 runtime pins bootstrap a lockfile-owned project graph whose TypeScript, Oxfmt, Oxlint, and oxlint-tsgolint implementations are invoked through local node_modules paths.",
       "evidence": [
         {
-          "resource": "repo://Makefile.toml#L10-L33",
-          "version": "repo-lines-v1:sha256:ecc3da66344161734cc285472a0dcd7fd92cdecc304c88019e738220eebd4cec:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzODZhYTEzMDc0OGMwN2Q0NDM5NTNjNGNjNDE5YzhkNWMyZDk4YTQyZjk3ZGFiZTdkYjY4ZTgzMWNmYzUwOGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyOWQ2NTQ1YjAzMmM3MmFjNjY4ZTk5Yzc4NDI3NmMwZTU2NDJiYTE1YjhlOWY1ZTVkMTVkN2FmZjJjM2E2NGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlNDY4ZWRiNjBkOThjMmE3Mjg5NWE5Y2RhZDViMTMxZWE5YTc3MDg2MTU4ZGIxNDEzZWQ4MTBlMmRlOGM2NjAifQ"
+          "resource": "repo://Makefile.toml#L10-L36",
+          "version": "repo-lines-v1:sha256:f6186751be05625dee7cc2d5b34028ed3e77d8a2b87777a1b512f1689088b5d2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzODZhYTEzMDc0OGMwN2Q0NDM5NTNjNGNjNDE5YzhkNWMyZDk4YTQyZjk3ZGFiZTdkYjY4ZTgzMWNmYzUwOGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyOWQ2NTQ1YjAzMmM3MmFjNjY4ZTk5Yzc4NDI3NmMwZTU2NDJiYTE1YjhlOWY1ZTVkMTVkN2FmZjJjM2E2NGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlNDY4ZWRiNjBkOThjMmE3Mjg5NWE5Y2RhZDViMTMxZWE5YTc3MDg2MTU4ZGIxNDEzZWQ4MTBlMmRlOGM2NjAifQ"
         },
         {
           "resource": "repo://package-lock.json#L1-L28",
-          "version": "repo-lines-v1:sha256:7bdf562426cd2095ba1fc431f1d2eeaaefa4a5a48fe1afcd4095648e32a11479:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxYmQ1MTFjN2U4NjRhYzUzMDMzYjdmZjYzN2Q5OTg5NTlhNzk1YTI1MDkxNmZhMDM3NGE3YjEzM2FiZWFjZjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmODk4NDVjMDEyMTcxYzQxNDEyOGEzNjNhN2ViODA4NTY2NzdhMDA3MzgxNjJkMDA5ZGI2MjI3ZjhkMDkxOGMifQ"
+          "version": "repo-lines-v1:sha256:75d4ace0fd48fb3234a81a598dad9c0aada13156e10fbd7cd18e265cd057116d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxYmQ1MTFjN2U4NjRhYzUzMDMzYjdmZjYzN2Q5OTg5NTlhNzk1YTI1MDkxNmZhMDM3NGE3YjEzM2FiZWFjZjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmODk4NDVjMDEyMTcxYzQxNDEyOGEzNjNhN2ViODA4NTY2NzdhMDA3MzgxNjJkMDA5ZGI2MjI3ZjhkMDkxOGMifQ"
         },
         {
           "resource": "repo://package.json#L1-L26",
-          "version": "repo-lines-v1:sha256:6778fcb5468eaff5ec4e331c11bdc94212cef0457a40c54018c38531cc190062:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzYzNkNzMzYmVjNWJmZDM5OGZiNWFkNjMxOTgzZGEyMjdlYjc5NzgwN2RlMjRjYjY3ZjNkNTM0MDVmMmY5ZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2Mzk2Nzc5YzI5ODIxZTllZmYzZGQ0ZmY0MDBjNzI0OWRlYjY1NzJkNzM2YWY1ZGU1NmU1ZTg1ODBjMzQzM2UifQ"
+          "version": "repo-lines-v1:sha256:69885a349ce6ff35e4da17622b8c34263aabd6d2d3282ee1ec0ecec09e3d8c5b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2MDNhNDQ3ZjZmY2M2ZDY3ZTUxNGRmMDQxNjI0Nzc5ODQ1ZmNiYmY0ZmE0MjAzNWU5NjU5M2JkOTUxMWE1MGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkOWZhYTA2MjFmNzZmOTA2ZDRlOTNlOGMwY2U1MjA2MDg4ZmVmZmFlZDMzOTg0ZjZlMjJkYzlhYzcwMzg0ZDgifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.11.0",
-    "at": "2026-12-31T16:41:20.098Z"
+    "at": "2026-12-31T19:07:37.745Z"
   }
 }

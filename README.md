@@ -62,12 +62,22 @@ See the [template adoption guide](openwiki/template-adoption.md) for details.
 
 ### Project Layout
 
+Keep a virtual Cargo workspace at the root, even with one package. Put
+each program in `apps/<name>/` and each reusable library in `packages/<name>/`.
+Keep the lockfile, common dependencies and lint rules at the root.
+Create directories only when the project uses them.
+
 | Path | Purpose |
 | --- | --- |
 | [`apps/`](apps/) | Runnable products, including the sample CLI |
-| [`packages/`](packages/) | Libraries shared by multiple products |
+| `packages/` | Add this directory and the `packages/*` member glob with the first library. |
 | [`scripts/`](scripts/) | TypeScript tools for repository maintenance |
 | [`openwiki/`](openwiki/quickstart.md) | Architecture, setup and operations |
+
+After adoption, remove the marker scanner, its tests and its task. If the
+project has no other TypeScript or JavaScript tools, also remove the Node
+configuration and the associated local and release steps. Keep the Rust
+dependency checks and tests.
 
 ### Local Checks
 
@@ -78,12 +88,13 @@ for prerequisites.
 | Command | What it does |
 | --- | --- |
 | `cargo make check` | Check types, apply fixes, format files and run tests |
+| `cargo make check-rust` | Check and format Rust and TOML, then run Rust tests without Node.js |
 | `cargo make lint` | Apply fixes with Clippy, Oxlint and vstyle |
 | `cargo make fmt` | Format Rust, TOML and TypeScript |
 | `cargo make test` | Run the Rust and TypeScript tests |
 | `cargo make check-deps` | Check unused dependencies, advisories, licenses and the npm lockfile |
 
-Review the diff after `check`, `lint` or `fmt`. Each can change files.
+Review the diff after `check`, `check-rust`, `lint` or `fmt`. Each can change files.
 
 <a id="release"></a>
 
