@@ -44,6 +44,9 @@ jobs:
           tool: cargo-make,cargo-deny,cargo-machete
           fallback: none
 
+      - name: Select the npm version in package.json
+        run: npm install --global "$(node -p 'require("./package.json").packageManager')" --ignore-scripts --no-audit --no-fund
+
       - run: cargo make check-deps
       - run: cargo test --locked --workspace --all-features
       - run: node --test scripts/list-template-markers.test.ts

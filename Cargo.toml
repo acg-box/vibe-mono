@@ -1,14 +1,14 @@
 [workspace]
-members  = ["apps/*", "packages/*"]
+members  = ["apps/*"]
 resolver = "3"
 
 [workspace.package]
 authors     = ["acgxv <xv@acg.box>"]
 description = "description_placeholder"
 edition     = "2024"
-homepage    = "https://hack.ink/name_placeholder"
+homepage    = "https://acg.box/name_placeholder"
 license     = "GPL-3.0-or-later"
-repository  = "https://github.com/hack-ink/name_placeholder"
+repository  = "https://github.com/acg-box/name_placeholder"
 version     = "0.1.0"
 
 [profile.release]

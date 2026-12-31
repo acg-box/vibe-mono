@@ -18,10 +18,10 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-b7793decf9d7c9ba48e57e0f
     resource: repo://rust-toolchain.toml
-generated: { by: "codex", at: "2026-12-31T16:41:20.098Z" }
+generated: { by: "codex", at: "2026-12-31T19:07:37.745Z" }
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-31T16:41:20.098Z
+    at: 2026-12-31T19:07:37.745Z
 ---
 
 # Operations And Validation
@@ -34,7 +34,7 @@ Repository-native tasks are declared in `Makefile.toml` and invoked with `cargo 
 | --- | --- |
 | Project Rust selection from `rust-toolchain.toml` | Stable toolchain with the minimal profile and Clippy for the Rust lint tasks |
 | Separately managed nightly rustfmt | `fmt-rust` through the explicit `rustup run nightly` invocation |
-| Node.js `26.8.1` and npm `11.19.0` through mise | Runtime and package-manager bootstrap for npm operations and repository-maintenance scripts |
+| Node.js `26.13.1` and npm `12.2.3` through mise | Runtime and package-manager bootstrap for npm operations and repository-maintenance scripts |
 | Repository-local TypeScript, Node type definitions, Oxfmt, Oxlint, and `oxlint-tsgolint` | Typecheck, TypeScript format, and type-aware lint tasks |
 | `cargo-make` | Every `cargo make` entrypoint |
 | `taplo` | TOML format tasks |

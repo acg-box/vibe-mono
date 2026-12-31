@@ -17,10 +17,10 @@ sources:
     resource: repo://package.json
   - id: openwiki-source-b7793decf9d7c9ba48e57e0f
     resource: repo://rust-toolchain.toml
-generated: { by: "codex", at: "2026-12-31T16:41:20.098Z" }
+generated: { by: "codex", at: "2026-12-31T19:07:37.745Z" }
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-31T16:41:20.098Z
+    at: 2026-12-31T19:07:37.745Z
 ---
 
 # Knowledge Maintenance
@@ -129,7 +129,7 @@ Sources: Git history at commits `7c80c51`, `69eb753`, and `4f91ab1`.
 Maintainers checked the working tree based on `3ec5486` on 2026-12-17.
 
 - The five pages share one knowledge root. Start with [Quickstart](quickstart.md). Use [Operations](operations.md) for the current release sequence and dependency policy.
-- Check the current `Makefile.toml`. The `check` task runs `typecheck`, `lint`, `fmt` and `test` in order. Clippy, Oxlint and vstyle can change files. Review the diff after formatting. Run `list-template-markers` and `check-deps` separately. The lockfile supplies the local Node tools. Node.js 26.8.1 and npm 11.19.0 are exact runtime pins.
+- Check the current `Makefile.toml`. The `check` task runs `typecheck`, `lint`, `fmt` and `test` in order. Clippy, Oxlint and vstyle can change files. Review the diff after formatting. Run `list-template-markers` and `check-deps` separately. The lockfile supplies the local Node tools. Node.js 26.13.1 and npm 12.2.3 are exact runtime pins.
 - Check the Rust member list, inherited lints, stable minimal toolchain with Clippy, separate nightly rustfmt and thin LTO against both Cargo manifests and `rust-toolchain.toml`.
 - Check the release workflow for triggers, permissions, dependencies and publication conditions. Each matrix build selects its target, uses the standard locked release profile and verifies identity before it packages the binary.
 - Local checks covered a frozen npm install, source tests and lint, dependency audits, formatting checks, `actionlint`, a macOS build and a Cargo publication dry run. Remote release jobs and uploads were outside this verification.

@@ -13,10 +13,10 @@ sources:
     resource: repo://Makefile.toml
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "codex", at: "2026-12-31T16:41:20.098Z" }
+generated: { by: "codex", at: "2026-12-31T19:07:37.745Z" }
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-31T16:41:20.098Z
+    at: 2026-12-31T19:07:37.745Z
 ---
 
 # Template Adoption
@@ -41,7 +41,7 @@ cargo make list-template-markers
 The helper scans all tracked files through `git grep`, forwards `path:line:text` records, and does not read untracked or ignored secret-bearing files. Before Node/npm is available, use this scoped bootstrap fallback:
 
 ```sh
-rg -n 'name_placeholder|name-placeholder-workspace|description_placeholder|hack-ink/name_placeholder|Welcome to use' \
+rg -n 'name_placeholder|name-placeholder-workspace|description_placeholder|acg-box/name_placeholder|Welcome to use' \
   README.md Cargo.toml Cargo.lock package.json package-lock.json apps scripts .github openwiki
 ```
 
@@ -77,7 +77,7 @@ Default boundaries are useful but not immutable:
 
 - Keep deployable/runnable products under `apps/`.
 - Put a library under `packages/` only when it is reused or intentionally public; avoid speculative packages.
-- Verify which packages match `apps/*` and `packages/*` with `cargo metadata --no-deps --format-version 1`. Adjust the globs or exclusions for directories without Rust manifests.
+- Add `packages/*` with the first library. Verify which packages match each glob with `cargo metadata --no-deps --format-version 1`. Adjust the globs or exclusions for directories without Rust manifests.
 - Keep shared versions/profiles/metadata at the root and package-specific declarations in package manifests.
 - Add new top-level owners such as `scripts/` or `artifacts/` only when they exist and have a durable boundary.
 - Keep repository-maintenance TypeScript in `scripts/`; do not move it into Cargo membership or a speculative reusable package.
@@ -155,7 +155,7 @@ Independently validate OpenWiki links, cited paths, routing from `quickstart.md`
 Revisit this runbook when any of these occurs:
 
 - The repository is no longer a template.
-- The workspace changes from `apps/*` and `packages/*`, gains shared packages, or changes the TypeScript scripts toolchain.
+- The workspace changes from `apps/*`, gains shared packages, or changes the TypeScript scripts toolchain.
 - The CLI/runtime, app-data location, package identity, or release destinations change.
 - OpenWiki gains an authorized validation command or maintenance automation.
 - Repository automation changes what constitutes a required pre-merge or release gate.

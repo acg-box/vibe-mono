@@ -18,19 +18,19 @@ sources:
     resource: repo://package.json
   - id: openwiki-source-b7793decf9d7c9ba48e57e0f
     resource: repo://rust-toolchain.toml
-generated: { by: "codex", at: "2026-12-31T16:41:20.098Z" }
+generated: { by: "codex", at: "2026-12-31T19:07:37.745Z" }
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-31T16:41:20.098Z
+    at: 2026-12-31T19:07:37.745Z
 ---
 
 # Repository Quickstart
 
 ## What This Repository Is
 
-This is a Rust 2024, workspace-first monorepo **template**, not an adopted product. Its runnable Rust example is still named `name_placeholder`, its private npm tool package is still named `name-placeholder-workspace`, public metadata still says `description_placeholder`, and the README contains unfinished product, dependency, configuration, and platform sections. Treat those values as replacement markers, not product facts.
+This is a Rust 2024, workspace-first monorepo **template**, not an adopted product. Its runnable Rust example is still named `name_placeholder`, its private npm tool package is still named `name-placeholder-workspace`, public metadata still says `description_placeholder`, and the README explains adoption. Treat those values as replacement markers, not product facts.
 
-The virtual Cargo workspace selects `apps/*` and `packages/*`. The example app inherits the root lint rules. Check the member list with `cargo metadata --no-deps --format-version 1` when you add an app or a package.
+The virtual Cargo workspace selects `apps/*`. Add `packages/*` with the first library. The example app inherits the root lint rules. Check the member list with `cargo metadata --no-deps --format-version 1` when you add an app or a package.
 
 Sources: `README.md`, `Cargo.toml`, `rust-toolchain.toml`, `package.json`, `tsconfig.json`, `apps/name_placeholder/Cargo.toml`, `apps/name_placeholder/README.md`, `scripts/list-template-markers.ts`.
 
@@ -40,7 +40,7 @@ Prerequisites for the common local path:
 
 - Rust via `rust-toolchain.toml` (stable with the minimal profile and only the Clippy component).
 - Separately managed nightly rustfmt for the explicit `rustup run nightly` format task.
-- Node.js `26.8.1` and npm `11.19.0` through mise; `npm ci --ignore-scripts` installs the repository-local TypeScript compiler, Node type definitions, Oxfmt, Oxlint, and `oxlint-tsgolint` graph from `package-lock.json`.
+- Node.js `26.13.1` and npm `12.2.3` through mise; `npm ci --ignore-scripts` installs the repository-local TypeScript compiler, Node type definitions, Oxfmt, Oxlint, and `oxlint-tsgolint` graph from `package-lock.json`.
 - `cargo-make` to invoke repository-native tasks.
 - `cargo-vstyle` and `cargo-nextest` for source checks. Use Taplo for TOML formatting.
 - `cargo-deny` and `cargo-machete` for dependency checks.
@@ -65,6 +65,8 @@ Run the repository-defined source-validation aggregate:
 ```sh
 cargo make check
 ```
+
+Run `cargo make check-rust` for Rust checks, fixes, formatting and tests without Node.js.
 
 `cargo make check` runs `typecheck`, `lint`, `fmt` and `test` in order. Run `cargo make lint` to apply Clippy, Oxlint and vstyle fixes. Run `cargo make fmt` to format Rust, TOML and TypeScript files. Review the diff before committing.
 

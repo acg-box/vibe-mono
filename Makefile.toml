@@ -8,6 +8,9 @@ skip_core_tasks      = true
 clear        = true
 dependencies = ["typecheck", "lint", "fmt", "test"]
 
+[tasks.check-rust]
+dependencies = ["lint-rust", "lint-vstyle", "fmt-rust", "fmt-toml", "test-rust"]
+
 [tasks.typecheck]
 args    = ["node_modules/typescript/bin/tsc", "--noEmit", "--project", "tsconfig.json"]
 command = "node"
