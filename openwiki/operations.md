@@ -4,8 +4,6 @@ title: Operations And Validation
 description: Defines local validation, build, release, dependency, and failure-handling operations.
 tags: [operations, validation, release, dependencies]
 sources:
-  - id: openwiki-source-79b37831c9c81206da1d88ec
-    resource: repo://.github/dependabot.yml
   - id: openwiki-source-221fbcadfaee50736b8d2109
     resource: repo://.github/workflows/dependencies.yml
   - id: openwiki-source-4d1d392666be6dfdd7a91a2e
@@ -24,10 +22,10 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-b7793decf9d7c9ba48e57e0f
     resource: repo://rust-toolchain.toml
-generated: { by: "codex", at: "2026-12-18T09:34:44.198Z" }
+generated: { by: "codex", at: "2026-12-31T14:35:33.007Z" }
 verified:
-  - by: openwiki/0.10.0
-    at: 2026-12-18T09:34:44.198Z
+  - by: openwiki/0.11.0
+    at: 2026-12-31T14:35:33.007Z
 ---
 
 # Operations And Validation
@@ -136,7 +134,7 @@ Run `cargo make check-deps` after a dependency change. The command needs network
 
 `deny.toml` rejects yanked crates, wildcard dependencies and unknown registries or Git sources. It lists permitted licenses and reports duplicate versions as warnings. Review the dependency path before updating the lockfile. The npm audit includes development tools.
 
-The read-only workflow in `.github/workflows/dependencies.yml` runs at 05:17 UTC each Monday and when the release workflow calls it. Dependabot proposes updates for Cargo, npm and GitHub Actions. Its npm group includes `@types/node`, Oxfmt, Oxlint, `oxlint-tsgolint` and TypeScript. Review the resolved versions in both lockfiles. Keep external actions pinned to verified commits.
+The read-only workflow in `.github/workflows/dependencies.yml` runs at 05:17 UTC each Monday and when the release workflow calls it. Review the resolved versions in both lockfiles. Keep external actions pinned to verified commits.
 
 ## Release Pipeline
 
