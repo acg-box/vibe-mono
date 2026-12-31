@@ -7,8 +7,6 @@ openwiki_generated: true
 sources:
   - id: openwiki-source-4d1d392666be6dfdd7a91a2e
     resource: repo://.github/workflows/release.yml
-  - id: openwiki-source-7437def7410a3f1ed2549b16
-    resource: repo://.node-version
   - id: openwiki-source-651d1fb6c9e49916a916ab51
     resource: repo://Cargo.toml
   - id: openwiki-source-c8b1a2a9f2113ec43d4066da
@@ -19,10 +17,10 @@ sources:
     resource: repo://package.json
   - id: openwiki-source-b7793decf9d7c9ba48e57e0f
     resource: repo://rust-toolchain.toml
-generated: { by: "codex", at: "2026-12-18T09:34:44.198Z" }
+generated: { by: "codex", at: "2026-12-31T16:41:20.098Z" }
 verified:
-  - by: openwiki/0.10.0
-    at: 2026-12-18T09:34:44.198Z
+  - by: openwiki/0.11.0
+    at: 2026-12-31T16:41:20.098Z
 ---
 
 # Knowledge Maintenance
@@ -133,7 +131,7 @@ Maintainers checked the working tree based on `3ec5486` on 2026-12-17.
 - The five pages share one knowledge root. Start with [Quickstart](quickstart.md). Use [Operations](operations.md) for the current release sequence and dependency policy.
 - Check the current `Makefile.toml`. The `check` task runs `typecheck`, `lint`, `fmt` and `test` in order. Clippy, Oxlint and vstyle can change files. Review the diff after formatting. Run `list-template-markers` and `check-deps` separately. The lockfile supplies the local Node tools. Node.js 26.8.1 and npm 11.19.0 are exact runtime pins.
 - Check the Rust member list, inherited lints, stable minimal toolchain with Clippy, separate nightly rustfmt and thin LTO against both Cargo manifests and `rust-toolchain.toml`.
-- Check both workflows for triggers, permissions, dependencies and publication conditions. Each matrix build selects its target, uses the standard locked release profile and verifies identity before it packages the binary. The weekly task checks dependencies only.
+- Check the release workflow for triggers, permissions, dependencies and publication conditions. Each matrix build selects its target, uses the standard locked release profile and verifies identity before it packages the binary.
 - Local checks covered a frozen npm install, source tests and lint, dependency audits, formatting checks, `actionlint`, a macOS build and a Cargo publication dry run. Remote release jobs and uploads were outside this verification.
 - Review the links, commands and evidence after each relevant change. Keep the template adoption checklist separate from the current release procedure.
 
@@ -152,6 +150,6 @@ Promotion must name and update a real contract, procedure, current-state referen
 ## Current Maintenance Boundary
 
 - `openwiki/` is the only repository knowledge root; `docs/` and its Decodex task no longer exist.
-- Run source checks locally. The scheduled dependency check covers the dependency graph only. Use OpenWiki page jobs to refresh knowledge and check links, evidence, commands and routing.
+- Run source checks locally. The release workflow checks dependencies and runs Rust and TypeScript tests before building. Use OpenWiki page jobs to refresh knowledge and check links, evidence, commands and routing.
 - No recurring OpenWiki workflow is authorized. Start the OpenWiki resumable page-job lifecycle only when repository knowledge needs regeneration, then review every generated page against source authority.
 - Revisit this policy when OpenWiki validation or maintenance automation is explicitly approved, or when page ownership changes.

@@ -13,12 +13,10 @@ sources:
     resource: repo://Makefile.toml
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-  - id: openwiki-source-bc06f7fe5334bbc75a9075ce
-    resource: repo://scripts/list-template-markers.ts
-generated: { by: "codex", at: "2026-12-18T09:34:44.198Z" }
+generated: { by: "codex", at: "2026-12-31T16:41:20.098Z" }
 verified:
-  - by: openwiki/0.10.0
-    at: 2026-12-18T09:34:44.198Z
+  - by: openwiki/0.11.0
+    at: 2026-12-31T16:41:20.098Z
 ---
 
 # Template Adoption
@@ -98,7 +96,7 @@ Update together:
 - README download/install instructions and docs.rs/repository badges.
 - `Cargo.lock` after package identity/dependency changes.
 
-The GitHub release requires the builds and dependency checks. The crates.io job requires a successful release and the `PUBLISH_TO_CRATES_IO` variable set to `true`. Check the publication settings when you adopt the template.
+The GitHub release requires the builds and dependency checks. The crates.io job requires a public repository, a successful release and the `PUBLISH_TO_CRATES_IO` variable set to `true`. Check the publication settings when you adopt the template.
 
 For Linux builds that use mold, reuse the template action instead of copying its
 download and verification script:
