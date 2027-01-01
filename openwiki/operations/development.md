@@ -3,6 +3,9 @@ type: Reference
 title: Operations And Validation
 description: Defines local validation, build, release, dependency, and failure-handling operations.
 tags: [operations, validation, release, dependencies]
+verified:
+  - by: openwiki/0.11.0
+    at: 2027-01-01T06:20:39.463Z
 sources:
   - id: openwiki-source-4d1d392666be6dfdd7a91a2e
     resource: repo://.github/workflows/release.yml
@@ -18,10 +21,7 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-b7793decf9d7c9ba48e57e0f
     resource: repo://rust-toolchain.toml
-generated: { by: "codex", at: "2026-12-31T19:07:37.745Z" }
-verified:
-  - by: openwiki/0.11.0
-    at: 2026-12-31T19:07:37.745Z
+generated: { by: "codex", at: "2027-01-01T06:20:39.463Z" }
 ---
 
 # Operations And Validation
@@ -98,9 +98,9 @@ cargo make list-template-markers
 
 The marker script forwards `git grep` output as `path:line:text` records. A marker record means the repository still contains template identity. No marker records means no configured marker was found; cargo-make can still print its own task status. Both inventory results are successful; inability to execute Git or another Git failure fails the task. The helper scans all tracked files, so it does not read untracked or ignored secret-bearing files.
 
-Before Node/npm is installed, use the equivalent scoped `rg` fallback from [Template Adoption](template-adoption.md#1-establish-identity-and-inventory). Keep that fallback for bootstrap only; `list-template-markers` owns the installed repository command.
+Before Node/npm is installed, use the equivalent scoped `rg` fallback from [Template Adoption](../workflows/template-adoption.md#1-establish-identity-and-inventory). Keep that fallback for bootstrap only; `list-template-markers` owns the installed repository command.
 
-Sources: `scripts/list-template-markers.ts`, `scripts/list-template-markers.test.ts`, `Makefile.toml`, `openwiki/template-adoption.md`.
+Sources: `scripts/list-template-markers.ts`, `scripts/list-template-markers.test.ts`, `Makefile.toml`, `openwiki/workflows/template-adoption.md`.
 
 ## Build, Install, Run, And Bundle
 

@@ -1,3 +1,23 @@
+# Vibe Mono
+
+- For a new project, follow [template adoption](openwiki/workflows/template-adoption.md).
+  Replace sample identities, verify the remaining markers and remove the scanner.
+- For package boundaries, see [workspace and runtime](openwiki/architecture/runtime.md).
+- For local checks and packaging, use the [operations guide](openwiki/operations/development.md).
+  Review automatic fixes before committing.
+
+## Project knowledge
+
+- Use the [quickstart](openwiki/quickstart.md) to find the page for your task.
+- For documentation ownership, read [wiki maintenance](openwiki/operations/wiki-maintenance.md).
+- Keep recurring rules here. Record settled decisions and their reasons in the
+  relevant OpenWiki page when they change. Distinguish plans from verified behavior.
+- After the code and tests settle, use `$openwiki` in this session to update
+  affected pages before delivery. Verify the cited source and tests. Skip
+  unchanged content. Report incomplete updates.
+- Sunday maintenance uses Codex to check for omissions. Keep wiki work out
+  of GitHub Actions and PR checks.
+
 <!-- OPENWIKI:START -->
 
 ## OpenWiki

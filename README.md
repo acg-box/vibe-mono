@@ -53,7 +53,7 @@ The second command lists matches in tracked files. Use the list to review each c
 5. Refresh the lockfiles with Cargo and npm. Update generated documentation
    through OpenWiki. Review the remaining matches and run the local checks.
 
-See the [template adoption guide](openwiki/template-adoption.md) for details.
+See the [template adoption guide](openwiki/workflows/template-adoption.md) for details.
 
 ## Development
 
@@ -82,7 +82,7 @@ dependency checks and tests.
 ### Local Checks
 
 The [task definitions](Makefile.toml) use stable Rust for builds and tests.
-Only Rust formatting uses nightly. See the [tooling guide](openwiki/operations.md)
+Only Rust formatting uses nightly. See the [tooling guide](openwiki/operations/development.md)
 for prerequisites.
 
 | Command | What it does |

@@ -5,7 +5,7 @@ description: Explains workspace ownership, runtime and tool boundaries, CLI beha
 tags: [architecture, runtime, typescript, rust]
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-31T19:07:37.745Z
+    at: 2027-01-01T06:20:39.463Z
 sources:
   - id: openwiki-source-4d1d392666be6dfdd7a91a2e
     resource: repo://.github/workflows/release.yml
@@ -29,7 +29,7 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-b7793decf9d7c9ba48e57e0f
     resource: repo://rust-toolchain.toml
-generated: { by: "codex", at: "2026-12-31T19:07:37.745Z" }
+generated: { by: "codex", at: "2027-01-01T06:20:39.463Z" }
 ---
 
 # Architecture And Runtime
@@ -71,7 +71,7 @@ Repository-maintenance TypeScript runs directly on Node.js `26.13.1`, as selecte
 - The local Oxlint and `oxlint-tsgolint` tools apply safe fixes to scripts. The TypeScript compiler checks types separately.
 - Node's built-in test runner executes colocated `*.test.ts` integration tests.
 
-`Makefile.toml` invokes TypeScript, Oxfmt and Oxlint through local `node_modules` paths. The manifests select a single minor series per direct dependency. `npm ci --ignore-scripts` installs the exact development graph in `package-lock.json`. Cargo uses `Cargo.lock` for locked builds. See [Operations](operations.md) for the separate `cargo make check-deps` checks.
+`Makefile.toml` invokes TypeScript, Oxfmt and Oxlint through local `node_modules` paths. The manifests select a single minor series per direct dependency. `npm ci --ignore-scripts` installs the exact development graph in `package-lock.json`. Cargo uses `Cargo.lock` for locked builds. See [Operations](../operations/development.md) for the separate `cargo make check-deps` checks.
 
 The compiler contract requires strict checking, `noUncheckedIndexedAccess`, exact optional-property semantics, NodeNext ESM, explicit TypeScript import extensions, and syntax that Node can erase without transformation. Runtime enums, runtime namespaces, parameter properties, TypeScript path aliases, and unchecked type assertions are outside this script profile.
 
@@ -130,7 +130,7 @@ Adoption must replace or deliberately remove all coupled identity values:
 - CLI default text, crate-level docs, release archive names, and crates.io publication target.
 - README TODOs and fake installation dependencies; these are incomplete template guidance, not valid product instructions.
 
-Use [Template Adoption](template-adoption.md) for sequencing.
+Use [Template Adoption](../workflows/template-adoption.md) for sequencing.
 
 ## Generated And Local-Only Paths
 

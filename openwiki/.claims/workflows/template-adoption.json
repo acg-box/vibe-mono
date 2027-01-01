@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:91814e1f1623cff4b1017220c3c5fcf01d50f92e5ffe48845718db6ece59eef0",
+  "pageVersion": "sha256:49bf909236b6c2ebf41b05740721f4d3bc54ae6cdc76aeda6091519c79adc023",
   "claims": [
     {
-      "id": "claim_7536039dbd504acfa82806f5ddd93e60",
+      "id": "claim_2b1073ee3cf441a1b28cb5b22a8e70dd",
       "statement": "The template's root standard release profile enables thin LTO only; adoption must update that profile, release workflow selectors and artifact paths, and README build/install guidance together when release needs or identity change.",
       "evidence": [
         {
@@ -16,12 +16,12 @@
         },
         {
           "resource": "repo://README.md#L82-L110",
-          "version": "repo-lines-v1:sha256:caec7a83f6e7fe79233626c91dd51f6a2ff4a606d6116bf3e0fce4c368ee4fb4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2NWI1ZGNkZmM1YWUyMjBkYTJkZmM0MDBiZTU1YjhkMjBjYmM0OWUxMDZhM2ZhOWQ2NGI5YjZlY2I4NTRhZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4M2U4Yzk2MzkxYmYzNTk3MjhjYzIzYWU4MjlhMzMzNDNmNTAyMWE2ODFlN2FmMWQ1NzcxM2Q1Mzk2OTNiNDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyNmJlMTRkNGFlMGMzZjkzN2FiMjc2M2FmYTY3NWE0YWZjZTgwYTQ1NTNhMDk5MDY0YTU0MzYyNzU3NzRmMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3ZGI5MGVkODU4NTE2NWE5Mjg4OTc3MWEzMzI3OTdiZWRmYzQ1MWM5ODJiZTg4MThhNTZmODNlNDkxZGVmMDQifQ"
+          "version": "repo-lines-v1:sha256:28fb7f0247a3e2f999f2960c5e9829a2616fd895f76df1d56a12353de943fc95:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2NWI1ZGNkZmM1YWUyMjBkYTJkZmM0MDBiZTU1YjhkMjBjYmM0OWUxMDZhM2ZhOWQ2NGI5YjZlY2I4NTRhZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4M2U4Yzk2MzkxYmYzNTk3MjhjYzIzYWU4MjlhMzMzNDNmNTAyMWE2ODFlN2FmMWQ1NzcxM2Q1Mzk2OTNiNDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyNmJlMTRkNGFlMGMzZjkzN2FiMjc2M2FmYTY3NWE0YWZjZTgwYTQ1NTNhMDk5MDY0YTU0MzYyNzU3NzRmMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3ZGI5MGVkODU4NTE2NWE5Mjg4OTc3MWEzMzI3OTdiZWRmYzQ1MWM5ODJiZTg4MThhNTZmODNlNDkxZGVmMDQifQ"
         }
       ]
     },
     {
-      "id": "claim_6c2de1392abe49b8b6bbd16605fc8c5c",
+      "id": "claim_f235bb7541c745f78400a128785d1afa",
       "statement": "The repository's marker inventory is a read-only cargo-make task that invokes the tracked TypeScript helper, while the release workflow keeps the three target-specific package contracts and Linux mold verification.",
       "evidence": [
         {
@@ -35,7 +35,7 @@
       ]
     },
     {
-      "id": "claim_f5e9a49e06dc4c99b487ba56c94c3e50",
+      "id": "claim_98a98d0d713b40328328df11a22750e5",
       "statement": "The local check applies lint fixes and formatting. Dependency checks are a separate task.",
       "evidence": [
         {
@@ -48,7 +48,7 @@
         },
         {
           "resource": "repo://Makefile.toml#L7-L9",
-          "version": "repo-lines-v1:sha256:a29d6545b032c72ac668e99c784276c0e5642ba15b8e9f5e5d15d7aff2c3a64a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjA3MGQ5NjNmZDJiZDJjM2YzMTFhNTRhNmYwNWRlMWViZWU2ZDA2ZjFjZjYxNjY3MDgzNzVjNGNkYjU2N2ZkYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDMyNzVkNTJjNDgxNzFkYjhmZTkyMjViZmVjYWQ5MDI0NTM4MDFiZTUzZWYwYzM2YjkzMTU4NzkwMTQ4ZDNjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmJiYTEwYWE0OTM4NGRiNmU2ZTAyZTc3MjIzZjUzZTBlMDIzNmNjM2JmNzcyZjYwY2YxNzJkNjVjMjBhZGQ2NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmM5NTJjMmI4NGQwYjhhNzI4OTYzOTcxMDkxOGI0ZmNmMWJkNDA4OGMxZDA1MzhhMzMxNjEzMzIxMmFjYTc4OCJ9"
+          "version": "repo-lines-v1:sha256:a29d6545b032c72ac668e99c784276c0e5642ba15b8e9f5e5d15d7aff2c3a64a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjA3MGQ5NjNmZDJiZDJjM2YzMTFhNTRhNmYwNWRlMWViZWU2ZDA2ZjFjZjYxNjY3MDgzNzVjNGNkYjU2N2ZkYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDMyNzVkNTJjNDgxNzFkYjhmZTkyMjViZmVjYWQ5MDI0NTM4MDFiZTUzZWYwYzM2YjkzMTU4NzkwMTQ4ZDNjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmJiYTEwYWE0OTM4NGRiNmU2ZTAyZTc3MjIzZjUzZTBlMDIzNmNjM2JmNzcyZjYwY2YxNzJkNjVjMjBhZGQ2NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDU4ODVlNmQ1NjY4MjQwMDdhNzQ4ZGNhYmMyOTI1MzA4MmFmZTFjNTU4YjQ4OGRmMDRlM2E5MzFiMGZjNDc5MSJ9"
         },
         {
           "resource": "repo://Makefile.toml#L84-L89",
@@ -57,7 +57,7 @@
       ]
     },
     {
-      "id": "claim_2bc1bd29f5ea4a0bb398b7fe5eae9a83",
+      "id": "claim_ad03e8c5cdb3488b9533fc3c8b275b98",
       "statement": "The release job requires the builds and dependency checks. Registry publication requires a public repository, a successful release and explicit opt-in.",
       "evidence": [
         {
@@ -66,13 +66,13 @@
         },
         {
           "resource": "repo://.github/workflows/release.yml#L50-L56",
-          "version": "repo-lines-v1:sha256:46c0c337cabcee78aa9727b28d3f5216fca2fc05122e58698b12e49e9d5d5845:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZmOTgyZTM4MzYyOTljZDNkNzFkMGY2YTMyYjA5ODgwZjRjMTc1Yzg3N2I4MjRmYjQ5ODEyZDVjN2U3NzhkNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGFiNGI2ZWE0NjZiZjYyOTVkY2JjMDgxNDA2NDE4MGI0NzhmZDc1NThiZjliYjVhODI0NTUwODcxZWUyMzY2OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTEzZTQ1NjE4ZWNkMjI5NzU3NjE0YjZjYTY0ZmFhOTBmYWIzNDIyYjRjMGFmNzZiNTg5ZmZlMTVmNTNiMjg2ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmU3YTE2M2NiN2JjY2NjOWJkZmJmZTE2ZGU0MjM0ZDI4OTc3YjhjM2YwMmQyMTFlZTFlOTM4ODFiMzQ2OGU2MCJ9"
+          "version": "repo-lines-v1:sha256:46c0c337cabcee78aa9727b28d3f5216fca2fc05122e58698b12e49e9d5d5845:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZmOTgyZTM4MzYyOTljZDNkNzFkMGY2YTMyYjA5ODgwZjRjMTc1Yzg3N2I4MjRmYjQ5ODEyZDVjN2U3NzhkNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGFiNGI2ZWE0NjZiZjYyOTVkY2JjMDgxNDA2NDE4MGI0NzhmZDc1NThiZjliYjVhODI0NTUwODcxZWUyMzY2OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDUzZTE3YjZmMDkxNzVmODdhZjY2MzEzYzUzYmFlYzljMGUyNjIzZTE4MjA2NGFjNWU5ZGMxZTIyNTQ1YjljMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmU3YTE2M2NiN2JjY2NjOWJkZmJmZTE2ZGU0MjM0ZDI4OTc3YjhjM2YwMmQyMTFlZTFlOTM4ODFiMzQ2OGU2MCJ9"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.11.0",
-    "at": "2026-12-31T19:07:37.745Z"
+    "at": "2027-01-01T06:20:39.463Z"
   }
 }

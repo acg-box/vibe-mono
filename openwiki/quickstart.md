@@ -6,6 +6,8 @@ tags: [quickstart, repository, validation, routing]
 sources:
   - id: openwiki-source-4d1d392666be6dfdd7a91a2e
     resource: repo://.github/workflows/release.yml
+  - id: openwiki-source-8037e2358a2c4f9b2c722a11
+    resource: repo://AGENTS.md
   - id: openwiki-source-27406d23c7732a24a700fbf9
     resource: repo://apps/name_placeholder/Cargo.toml
   - id: openwiki-source-651d1fb6c9e49916a916ab51
@@ -18,10 +20,10 @@ sources:
     resource: repo://package.json
   - id: openwiki-source-b7793decf9d7c9ba48e57e0f
     resource: repo://rust-toolchain.toml
-generated: { by: "codex", at: "2026-12-31T19:07:37.745Z" }
+generated: { by: "codex", at: "2027-01-01T06:20:39.463Z" }
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-31T19:07:37.745Z
+    at: 2027-01-01T06:20:39.463Z
 ---
 
 # Repository Quickstart
@@ -70,14 +72,14 @@ Run `cargo make check-rust` for Rust checks, fixes, formatting and tests without
 
 `cargo make check` runs `typecheck`, `lint`, `fmt` and `test` in order. Run `cargo make lint` to apply Clippy, Oxlint and vstyle fixes. Run `cargo make fmt` to format Rust, TOML and TypeScript files. Review the diff before committing.
 
-After a dependency change, run `cargo make check-deps`. This checks unused Rust dependencies, the Cargo policy in `deny.toml` and npm advisories. It needs network access. The release workflow runs the same check before building. See [Operations](operations.md#release-pipeline) for the tag checks and the crates.io opt-in.
+After a dependency change, run `cargo make check-deps`. This checks unused Rust dependencies, the Cargo policy in `deny.toml` and npm advisories. It needs network access. The release workflow runs the same check before building. See [Operations](operations/development.md#release-pipeline) for the tag checks and the crates.io opt-in.
 
 ## Wiki Map
 
-- [Architecture and Runtime](architecture-and-runtime.md) — workspace ownership, CLI/bootstrap behavior, build metadata, placeholders, and generated/local state.
-- [Operations](operations.md) — every repo-native validation and build command, tooling, CI coverage, and failure interpretation.
-- [Template Adoption](template-adoption.md) — the ordered procedure for turning this template into a real repository.
-- [Knowledge Maintenance](knowledge-maintenance.md) — OpenWiki routing, claim ownership, evidence/drift rules, the migrated documentation decision, and historical context.
+- [Architecture and Runtime](architecture/runtime.md) — workspace ownership, CLI/bootstrap behavior, build metadata, placeholders, and generated/local state.
+- [Operations](operations/development.md) — every repo-native validation and build command, tooling, CI coverage, and failure interpretation.
+- [Template Adoption](workflows/template-adoption.md) — the ordered procedure for turning this template into a real repository.
+- [Knowledge Maintenance](operations/wiki-maintenance.md) — OpenWiki routing, claim ownership, evidence/drift rules, the migrated documentation decision, and historical context.
 
 ## Repository Status And Boundaries
 
@@ -95,4 +97,12 @@ After a dependency change, run `cargo make check-deps`. This checks unused Rust 
 4. Run the narrowest relevant checks, then `cargo make check` when the required external tools are available.
 5. Update the owning OpenWiki page when behavior, commands, layout, status, or workflows change; record durable rationale or drift evidence when appropriate.
 
-Use this page as the agent router and [Knowledge Maintenance](knowledge-maintenance.md) for the full update policy.
+Use this page as the agent router and [Knowledge Maintenance](operations/wiki-maintenance.md) for the full update policy.
+
+## Keep the guide current
+
+When a decision changes, record its rationale on the page that owns it.
+After implementation, check the behavior against the source and tests.
+Use [the repository instructions](../AGENTS.md#project-knowledge) to update
+affected pages through OpenWiki before delivery. Codex checks for missed
+updates on Sundays.

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:1e7ccb142ac89d4ea637b260cc1e6e0ab05e5f63c007105bd38913890b429c4b",
+  "pageVersion": "sha256:d6d2ed4c71711d331f5d981f3a714c8753d9325e632297e97e95121a37ff17c4",
   "claims": [
     {
       "id": "claim_dd5a14c2ce8746f0b863798287d55825",
@@ -97,10 +97,20 @@
           "version": "repo-lines-v1:sha256:4950fb58f1aba364a8d94d42c627ad77ba9fd5777260a056281e750a1a283205:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQ5YzVjYmNjZGYwZmFhOWRiOWE3OGI3YTc1ZDVhMTFhZmZiYTg1MWE1NWNiZTRkYWNjY2FmN2IzYmVlZjMxOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDEyYzE4ZTQ2NTk0MzNiNjhkYjgzNDM2OGE1MTA4NTU4ZGZiNmEzZTNiNzIyN2Y5YTc5ZjI3ZGIzOTc2OGNmYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmEwY2VmNjQ4ODExMzZmMDQ1NjY3MzYwM2M2MzhjY2MzY2ZkNTNiYTY5ZDVhZjFjN2U0NGMwZmM1ODkwOWU4YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmM5NTJjMmI4NGQwYjhhNzI4OTYzOTcxMDkxOGI0ZmNmMWJkNDA4OGMxZDA1MzhhMzMxNjEzMzIxMmFjYTc4OCJ9"
         }
       ]
+    },
+    {
+      "id": "claim_f2d5554b42c24984af54cbb6e066a4b0",
+      "statement": "The implementing agent maintains affected pages during development. Codex checks for omissions on Sundays without adding a pull request check.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L9-L21",
+          "version": "repo-lines-v1:sha256:d35f9fb7734e9a97c0ba5d79f04022d5bad92db8bc9118dcb6f8a58e06ef836e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0NDEwOTFmMGQ4ZGQ3OTJhNTE5YjRmOTgzOGJmYTVkMmQ0MjI4M2Q2NTUzZWY5N2RjMTdlOWZlNGQ1NzRkMjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmMTgwZjljMTI2OTAzYmNjMzMxYWE5NTQ1NmU0OTQ0NGE3ZDRkMDExZThhMmE4M2Y1ZGM4NzAyMzkxODEyZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4OTY3MjNjYzczNmNjZjcwZjUyNTlkNDYxYWVlMzRjZTA1NjNlZDQ3ZmYzODFmMzUwNGZjMmUxMGYyMWY3ZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhZmI5NjA2ZjViMGQ4ZjYzNGIyNjAzNzhkNmVjZTI1M2I1YzE0NDdhOWJmMWQwNDkzNDk0NDBhOGI1ZWJmMDkifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.11.0",
-    "at": "2026-12-31T19:07:37.745Z"
+    "at": "2027-01-01T06:20:39.463Z"
   }
 }

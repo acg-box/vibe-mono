@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:948e99cfa835269609df0e448756d82357b45529c2b71290c3a57f540bb5c119",
+  "pageVersion": "sha256:7618d27d52191c4ba90e824cb9a4a60de33d99691011f3a8eb2fd465ecb9d660",
   "claims": [
     {
-      "id": "claim_27b7a2dbd54e4efebab218e6a1cdcede",
+      "id": "claim_ba0827e5184047ef80eddab87773d4f9",
       "statement": "The root check task runs typecheck, lint, fmt and test in order. The TypeScript compiler uses --noEmit. The task runner disables workspace injection and core tasks.",
       "evidence": [
         {
@@ -13,7 +13,7 @@
       ]
     },
     {
-      "id": "claim_4ecb64cd1ff642ecb7f82c157eb1bd8b",
+      "id": "claim_3e4c5d1d128546c5995c82685a16350b",
       "statement": "The lint task applies Clippy, Oxlint and vstyle fixes. The fmt task writes formatted source. Clippy and nextest use the locked workspace with all targets and features.",
       "evidence": [
         {
@@ -27,7 +27,7 @@
       ]
     },
     {
-      "id": "claim_4e248782362844cc86fec976f069e441",
+      "id": "claim_f0cb6f9cd5de456b81fafaa51c7db1c4",
       "statement": "The standard release build and default release install examples use --locked, and targeted builds emit binaries under target/<triple>/release.",
       "evidence": [
         {
@@ -40,12 +40,12 @@
         },
         {
           "resource": "repo://README.md#L82-L110",
-          "version": "repo-lines-v1:sha256:caec7a83f6e7fe79233626c91dd51f6a2ff4a606d6116bf3e0fce4c368ee4fb4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2NWI1ZGNkZmM1YWUyMjBkYTJkZmM0MDBiZTU1YjhkMjBjYmM0OWUxMDZhM2ZhOWQ2NGI5YjZlY2I4NTRhZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4M2U4Yzk2MzkxYmYzNTk3MjhjYzIzYWU4MjlhMzMzNDNmNTAyMWE2ODFlN2FmMWQ1NzcxM2Q1Mzk2OTNiNDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyNmJlMTRkNGFlMGMzZjkzN2FiMjc2M2FmYTY3NWE0YWZjZTgwYTQ1NTNhMDk5MDY0YTU0MzYyNzU3NzRmMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3ZGI5MGVkODU4NTE2NWE5Mjg4OTc3MWEzMzI3OTdiZWRmYzQ1MWM5ODJiZTg4MThhNTZmODNlNDkxZGVmMDQifQ"
+          "version": "repo-lines-v1:sha256:28fb7f0247a3e2f999f2960c5e9829a2616fd895f76df1d56a12353de943fc95:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2NWI1ZGNkZmM1YWUyMjBkYTJkZmM0MDBiZTU1YjhkMjBjYmM0OWUxMDZhM2ZhOWQ2NGI5YjZlY2I4NTRhZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4M2U4Yzk2MzkxYmYzNTk3MjhjYzIzYWU4MjlhMzMzNDNmNTAyMWE2ODFlN2FmMWQ1NzcxM2Q1Mzk2OTNiNDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyNmJlMTRkNGFlMGMzZjkzN2FiMjc2M2FmYTY3NWE0YWZjZTgwYTQ1NTNhMDk5MDY0YTU0MzYyNzU3NzRmMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3ZGI5MGVkODU4NTE2NWE5Mjg4OTc3MWEzMzI3OTdiZWRmYzQ1MWM5ODJiZTg4MThhNTZmODNlNDkxZGVmMDQifQ"
         }
       ]
     },
     {
-      "id": "claim_f47b3d71565d4a63b9c5ccc564a30c3e",
+      "id": "claim_17bf622f755c45db904f7eaf17a571c0",
       "statement": "The release workflow retains the three configured platform targets, verifies embedded binary identity, and verifies the pinned Linux mold marker before packaging.",
       "evidence": [
         {
@@ -55,7 +55,7 @@
       ]
     },
     {
-      "id": "claim_676d436740b146b0bb618135a9142032",
+      "id": "claim_fe45000eff2e4883a82a597d5d6d2ccf",
       "statement": "The Rust toolchain selects stable minimal with Clippy. Formatting uses nightly rustfmt and the release build supplies a matrix target to the setup action.",
       "evidence": [
         {
@@ -73,7 +73,7 @@
       ]
     },
     {
-      "id": "claim_71eea8da12db47cbb873aa4980e7a84e",
+      "id": "claim_0d7180890ef341fd92122a8f304aa4f8",
       "statement": "The mise-managed runtime contract pins Node.js 26.13.1 and npm 12.2.3; npm owns the local TypeScript 7.1.2 compiler, Node type definitions, Oxfmt, Oxlint, and oxlint-tsgolint, and Makefile.toml invokes the executable tools through project-local node_modules paths.",
       "evidence": [
         {
@@ -103,7 +103,7 @@
       ]
     },
     {
-      "id": "claim_bca90623758f4a4182bfc78188d4d83c",
+      "id": "claim_51973af65434414e84c79f882029079b",
       "statement": "The release job sequence checks dependencies with cargo make check-deps and runs Rust and TypeScript tests before building.",
       "evidence": [
         {
@@ -117,7 +117,7 @@
       ]
     },
     {
-      "id": "claim_ccefcac16ddc4a5f8a9eb2400c003ea3",
+      "id": "claim_fc2e60aedadf4a29b7dfb72a20172748",
       "statement": "The GitHub release requires all three builds. Only public repositories that explicitly opt in publish to crates.io after the GitHub release.",
       "evidence": [
         {
@@ -127,7 +127,7 @@
       ]
     },
     {
-      "id": "claim_e20e86e4323c4bbfb419677ec52b9184",
+      "id": "claim_e7fbc597087a4ea694afd6537256d848",
       "statement": "The release publishes the archives, SHA256SUMS and generated notes without a Discussions announcement.",
       "evidence": [
         {
@@ -139,6 +139,6 @@
   ],
   "verification": {
     "by": "openwiki/0.11.0",
-    "at": "2026-12-31T19:07:37.745Z"
+    "at": "2027-01-01T06:20:39.463Z"
   }
 }
