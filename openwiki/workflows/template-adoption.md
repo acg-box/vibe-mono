@@ -3,7 +3,9 @@ type: "Reference"
 title: "Template Adoption"
 description: "Adapt the workspace, command names, runtime identity and release workflow when you start a project."
 tags: [template, adoption, maintenance]
-openwiki_generated: true
+verified:
+  - by: openwiki/0.11.0
+    at: 2027-01-01T06:20:39.463Z
 sources:
   - id: openwiki-source-4d1d392666be6dfdd7a91a2e
     resource: repo://.github/workflows/release.yml
@@ -13,10 +15,7 @@ sources:
     resource: repo://Makefile.toml
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "codex", at: "2026-12-31T19:07:37.745Z" }
-verified:
-  - by: openwiki/0.11.0
-    at: 2026-12-31T19:07:37.745Z
+generated: { by: "codex", at: "2027-01-01T06:20:39.463Z" }
 ---
 
 # Template Adoption
@@ -27,7 +26,7 @@ Use this procedure when deriving a real repository from the template. Before edi
 
 Success means no unintended template identity remains, ownership and runtime docs describe the real project, release/package paths agree, and relevant validation passes. A blind global replacement is insufficient because some placeholders require design decisions or path moves.
 
-Sources: `README.md`, `Cargo.toml`, `Cargo.lock`, `package.json`, `package-lock.json`, `scripts/list-template-markers.ts`, `apps/name_placeholder/Cargo.toml`, `apps/name_placeholder/README.md`, `apps/name_placeholder/src/main.rs`, `apps/name_placeholder/src/cli.rs`, `.github/workflows/release.yml`; migration rationale and history are retained in [Knowledge Maintenance](knowledge-maintenance.md).
+Sources: `README.md`, `Cargo.toml`, `Cargo.lock`, `package.json`, `package-lock.json`, `scripts/list-template-markers.ts`, `apps/name_placeholder/Cargo.toml`, `apps/name_placeholder/README.md`, `apps/name_placeholder/src/main.rs`, `apps/name_placeholder/src/cli.rs`, `.github/workflows/release.yml`; migration rationale and history are retained in [Knowledge Maintenance](../operations/wiki-maintenance.md).
 
 ## 1. Establish Identity And Inventory
 
@@ -61,7 +60,7 @@ Keep `scripts/list-template-markers.ts` after adoption. Its configured markers i
 
 ## 2. Define The Real Runtime Contract
 
-Read [Architecture and Runtime](architecture-and-runtime.md) and choose deliberately:
+Read [Architecture and Runtime](../architecture/runtime.md) and choose deliberately:
 
 - If the placeholder CLI remains structurally valid, rename it and document its real arguments and effects.
 - If commands, flags, configuration, startup, logging, errors, or panic behavior change, implement tests and replace the corresponding contract rather than preserving template prose.
@@ -83,7 +82,7 @@ Default boundaries are useful but not immutable:
 - Keep repository-maintenance TypeScript in `scripts/`; do not move it into Cargo membership or a speculative reusable package.
 - Keep generated output and machine-local state out of tracked source and out of documentation evidence.
 
-If the project rejects this workspace model, record why in [Knowledge Maintenance](knowledge-maintenance.md#durable-decisions) or a focused decision page before future agents have to reconstruct the tradeoff.
+If the project rejects this workspace model, record why in [Knowledge Maintenance](../operations/wiki-maintenance.md#durable-decisions) or a focused decision page before future agents have to reconstruct the tradeoff.
 
 ## 4. Reconcile Build And Release
 
@@ -157,5 +156,5 @@ Revisit this runbook when any of these occurs:
 - The repository is no longer a template.
 - The workspace changes from `apps/*`, gains shared packages, or changes the TypeScript scripts toolchain.
 - The CLI/runtime, app-data location, package identity, or release destinations change.
-- OpenWiki gains an authorized validation command or maintenance automation.
+- The project changes its documentation checks or maintenance schedule.
 - Repository automation changes what constitutes a required pre-merge or release gate.

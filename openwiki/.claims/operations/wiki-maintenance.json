@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ae8ab81865d683beb12c46357c33329b515934c7eb876c458639001d32260778",
+  "pageVersion": "sha256:3169e0f389f54606110c7cab4432e6e0727cf1c0471638137cdd1250e28cb0af",
   "claims": [
     {
-      "id": "claim_b146ade6e29643dd87527fce75f03081",
+      "id": "claim_9544c53a9a0f4856ac0c3b2b5706aac1",
       "statement": "The check task runs the TypeScript compiler, applies lint fixes and formatting, and runs the Rust and TypeScript tests. Dependency checks run separately.",
       "evidence": [
         {
@@ -25,7 +25,7 @@
       ]
     },
     {
-      "id": "claim_08c2549bd8054aa38b2bd82c13a5d23b",
+      "id": "claim_0ef3d651a15d42eb8f315833ac9ce903",
       "statement": "The standard release profile enables thin LTO. The stable minimal toolchain includes Clippy. The matrix build supplies the target to the Rust setup action.",
       "evidence": [
         {
@@ -34,7 +34,7 @@
         },
         {
           "resource": "repo://Cargo.toml#L14-L15",
-          "version": "repo-lines-v1:sha256:2c9bb110c8f4c7fdbb4ba5479cdaf734348766c7a876aeb085324b31d35e0d0b:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTYxYjk5MGFkOGY0Mjg0YzM1NGNkOGY5YjZiMWIwZDAxNTY1MDJhYmIwOGFiMjlhYjUwODI0OTRkN2EwNzYwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjlkNWMxNjczNDVmNmMwMDlmNTI0NWFjYzc3ZGFjY2JkNzRhMjJjNzdjMWRiNWJmNDA3YWNmYzk0MzEzMzM4YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODg4MGE5ZTIzOGMzNDllNTNlNzY2YTQ5MWU1NzhjOGYyNzhhZjQxOTkxNDFmNWFmOTc2YWQ0NzdkY2I4ZWUwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjYxMmU3NmI3NDdiN2I3MTg3ZmExNDUzNTUyZjU2ZGRiNDE2NjI3MDkwNzk2YWUxMTU4Zjc4N2ZkYTBlZjljNyJ9"
+          "version": "repo-lines-v1:sha256:2c9bb110c8f4c7fdbb4ba5479cdaf734348766c7a876aeb085324b31d35e0d0b:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTYxYjk5MGFkOGY0Mjg0YzM1NGNkOGY5YjZiMWIwZDAxNTY1MDJhYmIwOGFiMjlhYjUwODI0OTRkN2EwNzYwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjlkNWMxNjczNDVmNmMwMDlmNTI0NWFjYzc3ZGFjY2JkNzRhMjJjNzdjMWRiNWJmNDA3YWNmYzk0MzEzMzM4YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmRhYTBmMjVkYzdlYjFmN2M0ZTdhNTY5OThjNmE0YThhNzExZDA4M2Y0MzE5NjU5Y2QyM2MzNGIzMTNlZTM1ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjYxMmU3NmI3NDdiN2I3MTg3ZmExNDUzNTUyZjU2ZGRiNDE2NjI3MDkwNzk2YWUxMTU4Zjc4N2ZkYTBlZjljNyJ9"
         },
         {
           "resource": "repo://rust-toolchain.toml#L1-L4",
@@ -43,7 +43,7 @@
       ]
     },
     {
-      "id": "claim_6ebbe4d33dbd449aadbd2f176515e81e",
+      "id": "claim_cc524cb59dd24df5b376c777777839ce",
       "statement": "The release workflow builds the three configured platform targets with --release and --locked, verifies binary identity, and packages binaries from target/<triple>/release paths.",
       "evidence": [
         {
@@ -53,7 +53,7 @@
       ]
     },
     {
-      "id": "claim_7fb3e1e26611475a996e765cec958830",
+      "id": "claim_899e18107f7940f780f9efd926f080d5",
       "statement": "The exact Node.js 26.13.1 and npm 12.2.3 runtime pins bootstrap a lockfile-owned project graph whose TypeScript, Oxfmt, Oxlint, and oxlint-tsgolint implementations are invoked through local node_modules paths.",
       "evidence": [
         {
@@ -69,10 +69,20 @@
           "version": "repo-lines-v1:sha256:69885a349ce6ff35e4da17622b8c34263aabd6d2d3282ee1ec0ecec09e3d8c5b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2MDNhNDQ3ZjZmY2M2ZDY3ZTUxNGRmMDQxNjI0Nzc5ODQ1ZmNiYmY0ZmE0MjAzNWU5NjU5M2JkOTUxMWE1MGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkOWZhYTA2MjFmNzZmOTA2ZDRlOTNlOGMwY2U1MjA2MDg4ZmVmZmFlZDMzOTg0ZjZlMjJkYzlhYzcwMzg0ZDgifQ"
         }
       ]
+    },
+    {
+      "id": "claim_e4f27545c30448308f133d1ff2d08488",
+      "statement": "The weekly documentation review uses Codex and leaves release automation independent.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L18-L19",
+          "version": "repo-lines-v1:sha256:735fadce248f01fe66429b27f1f39c76dcc18cb21b54ab7546e5c187ed2aaf63:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjExNWQ2YTQyZWFjZjY0MTBmNDI1NThhYjYxNmJlNWRlOGViZWZmYjQ0MmU0MTdlZTA2ZTdlY2QzZDI5NmU5MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmQ5NDBhZmE3ZmJmNmExOGEyOTg0NWFjYjk1YmQ5ODg3ZDJjNTk0MDM2ZDJlNmNkMzgxZjgzYjU1ZDJmMjhkYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmJkMjMzNDA2OWMxY2U1MTY3NGMwNDJmMzYyNDAyNzg1MzczODMyZmYzY2I5NzY0ZTYwNTlhZWQ1OWFmYWQ2ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWIxYmM1YmM0YTIzN2Y1NzhlNmFmNGE0MTVkMDY0N2Y5OTEwYjAzYjM2NGUxZTI3YzFmMWRiYWE3NDNkMDNiYSJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.11.0",
-    "at": "2026-12-31T19:07:37.745Z"
+    "at": "2027-01-01T06:20:39.463Z"
   }
 }

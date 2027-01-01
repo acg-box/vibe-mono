@@ -3,10 +3,14 @@ type: "Reference"
 title: "Knowledge Maintenance"
 description: Records documentation ownership, change review and evidence for the current build and release process.
 tags: [documentation, maintenance, validation]
-openwiki_generated: true
+verified:
+  - by: openwiki/0.11.0
+    at: 2027-01-01T06:20:39.463Z
 sources:
   - id: openwiki-source-4d1d392666be6dfdd7a91a2e
     resource: repo://.github/workflows/release.yml
+  - id: openwiki-source-8037e2358a2c4f9b2c722a11
+    resource: repo://AGENTS.md
   - id: openwiki-source-651d1fb6c9e49916a916ab51
     resource: repo://Cargo.toml
   - id: openwiki-source-c8b1a2a9f2113ec43d4066da
@@ -17,17 +21,14 @@ sources:
     resource: repo://package.json
   - id: openwiki-source-b7793decf9d7c9ba48e57e0f
     resource: repo://rust-toolchain.toml
-generated: { by: "codex", at: "2026-12-31T19:07:37.745Z" }
-verified:
-  - by: openwiki/0.11.0
-    at: 2026-12-31T19:07:37.745Z
+generated: { by: "codex", at: "2027-01-01T06:20:39.463Z" }
 ---
 
 # Knowledge Maintenance
 
 ## Purpose And Authority
 
-OpenWiki is the repository's concise, checked-in retrieval layer for humans and future agents. Start at [Quickstart](quickstart.md), route to the smallest page that owns the question, and verify important claims against cited implementation/configuration before changing code or documentation.
+OpenWiki is the repository's concise, checked-in retrieval layer for humans and future agents. Start at [Quickstart](../quickstart.md), route to the smallest page that owns the question, and verify important claims against cited implementation/configuration before changing code or documentation.
 
 This page retains the useful governance from the former strict OKF system without preserving its frontmatter and per-lane-index overhead. Source code, manifests, task definitions, and workflows remain authoritative for implemented behavior; accepted decision records own rationale; procedures own execution order; evidence owns only what it actually demonstrates.
 
@@ -36,9 +37,9 @@ This page retains the useful governance from the former strict OKF system withou
 | Question | Owner |
 | --- | --- |
 | What is this repository and where do I start? | `openwiki/quickstart.md` |
-| How are workspace/runtime boundaries implemented? | `openwiki/architecture-and-runtime.md` |
-| Which command or CI/release sequence applies? | `openwiki/operations.md` |
-| How is the template converted into a project? | `openwiki/template-adoption.md` |
+| How are workspace/runtime boundaries implemented? | `openwiki/architecture/runtime.md` |
+| Which command or CI/release sequence applies? | `openwiki/operations/development.md` |
+| How is the template converted into a project? | `openwiki/workflows/template-adoption.md` |
 | How should knowledge, rationale, research, and evidence be maintained? | This page |
 | What is the public project pitch/setup? | `README.md`, once placeholders are replaced |
 | What exact task runs? | `Makefile.toml` |
@@ -68,7 +69,7 @@ Then:
 2. Inspect the changed implementation/config and relevant recent Git history.
 3. Update the owning source first, then use the OpenWiki resumable page-job lifecycle and review each generated page against source authority. Direct page edits are reserved for explicit curation or the page assigned by the active lifecycle.
 4. Repair all links and routing affected by moves/renames; record routing, promotion, rename, or maintenance-policy changes in this page's historical context (or a focused successor history page if the record grows). Routine content corrections need no log entry.
-5. Run source checks from [Operations](operations.md) and a focused wiki self-check.
+5. Run source checks from [Operations](development.md) and a focused wiki self-check.
 6. Record a durable decision only when future maintainers would otherwise need to rediscover an accepted tradeoff.
 
 A behavior change requires updating its contract. A procedure/command change requires updating operations. A layout/ownership change requires updating architecture. Changes crossing boundaries update each owner while preserving one canonical home per claim.
@@ -109,16 +110,16 @@ Do not treat a prose verdict as proof of command execution. Record checks actual
 - `openwiki/quickstart.md` is the single knowledge entrypoint; subject sections replace mandatory lane directories and indexes.
 - `docs/`, strict OKF frontmatter, the standalone log/evidence lanes, and `cargo make check-docs` were intentionally removed rather than left as a second authority.
 - Readiness now requires focused manual checks of links, citations, current commands/configuration, and runtime claims. A failed or incomplete check is a documentation completion blocker even though no repo-native docs command enforces it.
-- No recurring OpenWiki automation is authorized. An untracked/generated workflow or routing file does not establish policy or current automation.
+- The local Codex task reviews this repository each Sunday. Adopting the template does not enroll another repository.
 - Generated repositories must replace template-specific OpenWiki claims when their real contracts diverge.
 
-This migration supersedes the implementation mechanism, not the accepted rationale: checked-in routing, authority separation, public-safe evidence, and explicit promotion remain required. Replace or amend the decision if the repository approves a different knowledge root, restores machine-enforced documentation validation, authorizes recurring maintenance automation, or outgrows the five-page ownership model. Historical sources remain available in commits `7c80c51` and `69eb753`; current routing is owned by `openwiki/quickstart.md` and this corpus.
+This migration supersedes the implementation mechanism, not the accepted rationale: checked-in routing, authority separation, public-safe evidence, and explicit promotion remain required. Replace or amend the decision if the repository approves a different knowledge root, restores machine-enforced documentation validation, or outgrows the five-page ownership model. Historical sources remain available in commits `7c80c51` and `69eb753`; current routing is owned by `openwiki/quickstart.md` and this corpus.
 
 ## Historical Context
 
 - **2026-06-25:** commit `7c80c51` formalized the strict docs-backed OKF, added research/evidence lanes, a self-check, template-adoption runbook, and the accepted documentation decision. Commit `69eb753` later clarified structured frontmatter rules.
 - **2026-07-02:** commit `4f91ab1` moved the CLI into `apps/name_placeholder/`, created `packages/`, split root/package Cargo authority, and updated docs/release paths for the workspace-first template.
-- **Completed migration:** replaced the deleted `docs/` lanes, log, and Decodex gate with this five-page OpenWiki corpus and focused manual drift review; recurring OpenWiki automation remains unauthorized.
+- **Completed migration:** replaced the deleted `docs/` lanes, log, and Decodex gate with this five-page OpenWiki corpus and focused manual drift review. The original review was manual.
 - The only accepted durable decision in the migrated corpus concerns the knowledge-system foundation. The workspace layout is implemented and logged but lacks a standalone rationale record; do not invent one.
 - The legacy self-check reports `pass` with `last_verified: 2026-06-25`, predates the monorepo migration, and includes no command transcript/revision. Treat it as historical evidence, not current proof.
 
@@ -128,7 +129,7 @@ Sources: Git history at commits `7c80c51`, `69eb753`, and `4f91ab1`.
 
 Maintainers checked the working tree based on `3ec5486` on 2026-12-17.
 
-- The five pages share one knowledge root. Start with [Quickstart](quickstart.md). Use [Operations](operations.md) for the current release sequence and dependency policy.
+- The five pages share one knowledge root. Start with [Quickstart](../quickstart.md). Use [Operations](development.md) for the current release sequence and dependency policy.
 - Check the current `Makefile.toml`. The `check` task runs `typecheck`, `lint`, `fmt` and `test` in order. Clippy, Oxlint and vstyle can change files. Review the diff after formatting. Run `list-template-markers` and `check-deps` separately. The lockfile supplies the local Node tools. Node.js 26.13.1 and npm 12.2.3 are exact runtime pins.
 - Check the Rust member list, inherited lints, stable minimal toolchain with Clippy, separate nightly rustfmt and thin LTO against both Cargo manifests and `rust-toolchain.toml`.
 - Check the release workflow for triggers, permissions, dependencies and publication conditions. Each matrix build selects its target, uses the standard locked release profile and verifies identity before it packages the binary.
@@ -151,5 +152,5 @@ Promotion must name and update a real contract, procedure, current-state referen
 
 - `openwiki/` is the only repository knowledge root; `docs/` and its Decodex task no longer exist.
 - Run source checks locally. The release workflow checks dependencies and runs Rust and TypeScript tests before building. Use OpenWiki page jobs to refresh knowledge and check links, evidence, commands and routing.
-- No recurring OpenWiki workflow is authorized. Start the OpenWiki resumable page-job lifecycle only when repository knowledge needs regeneration, then review every generated page against source authority.
-- Revisit this policy when OpenWiki validation or maintenance automation is explicitly approved, or when page ownership changes.
+- Use `$openwiki` in the current Codex session after implementation. Review the changed pages, source evidence and links before delivery. Run the weekly review through Codex. Keep wiki updates out of GitHub Actions.
+- Review this policy when the ownership of a page changes.
