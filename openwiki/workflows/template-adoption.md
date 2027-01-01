@@ -5,7 +5,7 @@ description: "Adapt the workspace, command names, runtime identity and release w
 tags: [template, adoption, maintenance]
 verified:
   - by: openwiki/0.11.0
-    at: 2027-01-01T06:20:39.463Z
+    at: 2027-01-01T08:37:27.778Z
 sources:
   - id: openwiki-source-4d1d392666be6dfdd7a91a2e
     resource: repo://.github/workflows/release.yml

@@ -5,7 +5,7 @@ description: Explains workspace ownership, runtime and tool boundaries, CLI beha
 tags: [architecture, runtime, typescript, rust]
 verified:
   - by: openwiki/0.11.0
-    at: 2027-01-01T06:20:39.463Z
+    at: 2027-01-01T08:37:27.778Z
 sources:
   - id: openwiki-source-4d1d392666be6dfdd7a91a2e
     resource: repo://.github/workflows/release.yml
