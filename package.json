@@ -5,8 +5,8 @@
   "type": "module",
   "devDependencies": {
     "@types/node": "~26.6",
-    "oxfmt": "~0.83",
-    "oxlint": "~1.98",
+    "oxfmt": "~0.85",
+    "oxlint": "~1.100",
     "oxlint-tsgolint": "~7.1",
     "typescript": "~7.1"
   },

@@ -39,7 +39,7 @@ jobs:
           node-version-file: .node-version
           package-manager-cache: false
 
-      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+      - uses: taiki-e/install-action@3e258e9f8bebcb4a8b78db183a4c155b8469827b # v2.91.15
         with:
           tool: cargo-make,cargo-deny,cargo-machete
           fallback: none
@@ -190,7 +190,7 @@ jobs:
         run: sha256sum -- *.zip *.tar.gz > SHA256SUMS
 
       - name: Publish
-        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
         with:
           generate_release_notes: true
           fail_on_unmatched_files: true
